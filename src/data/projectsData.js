@@ -97,7 +97,7 @@ export const projects = {
     cardClass: 'special',
     icon: 'shield',
     flag: '🇫🇷',
-    desc: "Bot anti-harcèlement Python avec architecture hybride (Regex, Detoxify, ML) et LLM local Mistral pour aide confidentielle. 80% de modération automatique. Système modulaire garantissant la protection totale des données.",
+    desc: "Bot anti-harcèlement Python avec architecture hybride (Regex, Detoxify, ML) et LLM local Mistral pour aide confidentielle. 80% de modération automatique, actif sur plusieurs serveurs Discord. Système modulaire garantissant la protection totale des données.",
     tags: ['Python','ML','NLP','Mistral LLM','Discord API'],
     stats:    [{ v:92,l:'PY' },{ v:90,l:'ML' },{ v:88,l:'NLP' },{ v:91,l:'MOD' },{ v:85,l:'SEC' },{ v:86,l:'API' }],
     detStats: [{ v:92,l:'Python' },{ v:90,l:'Machine Learning' },{ v:88,l:'Traitement NLP' },{ v:91,l:'Modération' },{ v:85,l:'Sécurité données' },{ v:86,l:'API REST' }],

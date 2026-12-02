@@ -2,6 +2,7 @@
 //  pages/Contact.jsx — Infos pro + formulaire de contact
 // ─────────────────────────────────────────────────────────────
 import { useState } from 'react'
+import { CV_PDF } from '../data/projectsData.js'
 
 const CONTACT_ITEMS = [
   {
@@ -17,8 +18,8 @@ const CONTACT_ITEMS = [
     link:  'https://github.com/idriss678',
   },
   {
-    label:   'Recherche',
-    value:   'Stage de 4 mois',
+    label:   'Disponible',
+    value:   'Stage avril → juillet 2027, puis alternance',
     style:   { color: 'var(--green)', fontWeight: 600 },
   },
 ]
@@ -60,15 +61,26 @@ export default function Contact({ onShowToast }) {
     window.location.reload()
   }
 
+  const handleDownloadCV = () => {
+    const link = document.createElement('a')
+    link.href = CV_PDF
+    link.download = 'CV_Idriss_Abdellaoui.pdf'
+    link.click()
+    onShowToast('📄 CV téléchargé !')
+  }
+
   return (
     <div className="page active">
-      <div className="ptitle">Me <span>Contacter</span></div>
+      <div className="ptitle">Offre de <span>Transfert</span></div>
+      <p style={{ fontSize: '12px', color: 'var(--dim)', marginBottom: '16px' }}>
+        Idriss Abdellaoui est libre de tout contrat — disponible pour un stage d'avril à juillet 2027, puis une alternance.
+      </p>
 
       <div className="contact-grid">
 
         {/* ── Informations de contact ── */}
         <div className="cblock">
-          <h3>Infos <span>Pro</span></h3>
+          <h3>Fiche de <span>Transfert</span></h3>
           {CONTACT_ITEMS.map(item => (
             <div key={item.label} className="c-item">
               <div className="c-label">{item.label}</div>
@@ -87,11 +99,15 @@ export default function Contact({ onShowToast }) {
               </div>
             </div>
           ))}
+          <button className="mp-cv-btn" onClick={handleDownloadCV} style={{ marginTop: '12px' }}>
+            <DownloadIcon />
+            Télécharger CV
+          </button>
         </div>
 
         {/* ── Formulaire ── */}
         <div className="cblock">
-          <h3>M'envoyer un <span>Message</span></h3>
+          <h3>Faire une <span>Offre</span></h3>
 
           <label className="flabel" htmlFor="c-name">Nom complet</label>
           <input
@@ -149,5 +165,19 @@ export default function Contact({ onShowToast }) {
 
       </div>
     </div>
+  )
+}
+
+function DownloadIcon() {
+  return (
+    <svg
+      width="13" height="13"
+      viewBox="0 0 24 24"
+      fill="none" stroke="currentColor" strokeWidth="2.5"
+    >
+      <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+      <polyline points="7 10 12 15 17 10" />
+      <line x1="12" y1="15" x2="12" y2="3" />
+    </svg>
   )
 }

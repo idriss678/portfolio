@@ -7,9 +7,10 @@ import { useState } from 'react'
 import { isSoundEnabled, setSoundEnabled, playBlip } from '../utils/sound.js'
 
 /**
- * @param {number} coins — montant courant de pièces FC
+ * @param {number}   coins — montant courant de pièces FC
+ * @param {function} onOpenCmdk — ouvre la palette de commandes
  */
-export default function Topbar({ coins }) {
+export default function Topbar({ coins, onOpenCmdk }) {
   const [soundOn, setSoundOn] = useState(isSoundEnabled)
 
   const toggleSound = () => {
@@ -33,8 +34,12 @@ export default function Topbar({ coins }) {
         </span>
       </div>
 
-      {/* ── Droite : son + pièces + pseudo ── */}
+      {/* ── Droite : palette, son, pièces + pseudo ── */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+        <button className="cmdk-trigger" onClick={onOpenCmdk} aria-label="Ouvrir la palette de commandes">
+          <SearchIcon />
+          <kbd>Ctrl K</kbd>
+        </button>
         <button
           className="sound-toggle"
           onClick={toggleSound}
@@ -54,6 +59,15 @@ export default function Topbar({ coins }) {
 
     </div>
   );
+}
+
+function SearchIcon() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+      <circle cx="11" cy="11" r="7" />
+      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+    </svg>
+  )
 }
 
 function SpeakerOnIcon() {

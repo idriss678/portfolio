@@ -238,7 +238,9 @@
 .timeline::before      { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--gold-d), transparent); }
 .tl-item               { position: relative; padding: 0 0 16px 14px; }
 .tl-item::before       { content: ""; position: absolute; left: -5px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--gold-d); border: 2px solid var(--gold-l); }
-.tl-date               { font-family: "Barlow Condensed", sans-serif; font-size: 10px; font-weight: 800; letter-spacing: 1px; color: var(--gold); text-transform: uppercase; margin-bottom: 2px; }
+.tl-date               { font-family: "Barlow Condensed", sans-serif; font-size: 10px; font-weight: 800; letter-spacing: 1px; color: var(--gold); text-transform: uppercase; margin-bottom: 2px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.tl-season             { background: rgba(197,160,48,.12); border: 1px solid rgba(197,160,48,.25); border-radius: 3px; padding: 1px 6px; color: var(--gold-l); }
+.tl-current            { color: var(--green); animation: pulseFade 1.6s ease-in-out infinite; }
 .tl-title              { font-family: "Barlow Condensed", sans-serif; font-size: 15px; font-weight: 900; text-transform: uppercase; color: var(--text); margin-bottom: 2px; }
 .tl-desc               { font-size: 11px; color: var(--dim); line-height: 1.5; }
 

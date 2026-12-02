@@ -51,6 +51,8 @@ export default function Club() {
               className="fav-group-img"
               src={TEAM_PHOTO}
               alt="L'équipe des ténèbres — Epitech"
+              loading="lazy"
+              decoding="async"
             />
             <div className="club-photo-label">
               Dans les tranchées du code — Epitech

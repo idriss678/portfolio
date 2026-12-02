@@ -17,9 +17,12 @@ import Sbc         from './pages/Sbc.jsx'
 import Evolutions  from './pages/Evolutions.jsx'
 import Boutique    from './pages/Boutique.jsx'
 import Club        from './pages/Club.jsx'
+import Trophies    from './pages/Trophies.jsx'
 import Contact     from './pages/Contact.jsx'
 
 import { projects } from './data/projectsData.js'
+import { unlockAchievement, ACHIEVEMENTS, recordPageVisit, recordProjectOpened } from './utils/achievements.js'
+import { playBlip } from './utils/sound.js'
 
 // ── Clé localStorage (identique à l'original) ─────────────────
 const STORAGE_KEY = 'idriss_portfolio_opened'
@@ -77,13 +80,23 @@ export default function App() {
     setTimeout(() => setToast(prev => ({ ...prev, visible: false })), 3000)
   }
 
-  /** Navigue vers une page */
-  const navigateTo = (page) => setActivePage(page)
+  /** Toast + son dédiés au déblocage d'un succès */
+  const celebrateUnlock = (id) => {
+    showToast(`${ACHIEVEMENTS[id].icon} Succès débloqué : ${ACHIEVEMENTS[id].label}`)
+    playBlip('unlock')
+  }
 
-  /** Ouvre la modale d'un projet */
+  /** Navigue vers une page (et suit la progression du succès "Explorateur") */
+  const navigateTo = (page) => {
+    setActivePage(page)
+    if (recordPageVisit(page)) celebrateUnlock('explorer')
+  }
+
+  /** Ouvre la modale d'un projet (et suit la progression du succès "Collectionneur") */
   const openModal = (projectId) => {
     const p = projects[projectId]
     if (p) setModalProject(p)
+    if (recordProjectOpened(projectId, Object.keys(projects).length)) celebrateUnlock('collector')
   }
 
   /** Ferme la modale */
@@ -108,7 +121,11 @@ export default function App() {
     const ok = handleBuy(45_000)
     if (ok) {
       setFeaturedBought(true)
-      showToast('🏆 Save Your Friends ajouté !')
+      if (unlockAchievement('shopper')) {
+        celebrateUnlock('shopper')
+      } else {
+        showToast('🏆 Save Your Friends ajouté !')
+      }
     }
   }
 
@@ -120,7 +137,10 @@ export default function App() {
   }
 
   /** Appelé par Sbc quand la carte pro est débloquée */
-  const handleSbcComplete = () => navigateTo('monpro')
+  const handleSbcComplete = () => {
+    if (unlockAchievement('sbc')) celebrateUnlock('sbc')
+    navigateTo('monpro')
+  }
 
   // ──────────────────────────────────────────────────────────────
   //  Routeur de pages (switch remplace getElementById + classList)
@@ -149,6 +169,8 @@ export default function App() {
         )
       case 'club':
         return <Club />
+      case 'trophies':
+        return <Trophies />
       case 'contact':
         return <Contact onShowToast={showToast} />
       default:

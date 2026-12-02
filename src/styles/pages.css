@@ -156,6 +156,16 @@
 .pitch-box-top { position: absolute; top: 0; left: 25%; right: 25%; height: 16%; border: 1px solid rgba(255,255,255,.15); border-top: none; pointer-events: none; }
 .pitch-box-bot { position: absolute; bottom: 0; left: 25%; right: 25%; height: 16%; border: 1px solid rgba(255,255,255,.15); border-bottom: none; pointer-events: none; }
 
+.collectif-links { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.collectif-line   { stroke-width: 1.4; opacity: .5; vector-effect: non-scaling-stroke; }
+.collectif-line.moyenne { stroke: var(--gold-l); opacity: .35; }
+.collectif-line.forte {
+  stroke: var(--green);
+  stroke-dasharray: 6 4;
+  animation: collectifFlow 1.2s linear infinite;
+}
+@keyframes collectifFlow { to { stroke-dashoffset: -10; } }
+
 .pitch-slot    { position: absolute; transform: translate(-50%,-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .slot-label    { font-family: "Barlow Condensed", sans-serif; font-size: 9px; font-weight: 700; color: rgba(255,255,255,.5); text-transform: uppercase; letter-spacing: .8px; }
 .chem-pip      { display: flex; gap: 2px; margin-top: 1px; }

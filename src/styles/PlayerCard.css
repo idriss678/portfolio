@@ -6,12 +6,24 @@
 .player-card {
   border-radius: 6px;
   position: relative;
+  overflow: hidden;
   cursor: pointer;
   transition: transform .22s cubic-bezier(.34,1.56,.64,1), box-shadow .22s, filter .22s;
   user-select: none;
 }
 .player-card:hover         { transform: translateY(-5px) scale(1.07); filter: brightness(1.1); }
 .player-card.no-hover:hover { transform: none; filter: none; }
+
+/* ── Effet "foil" : balayage lumineux diagonal au survol ── */
+.player-card:not(.no-hover)::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.4) 48%, transparent 56%);
+  transform: translateX(-130%);
+  transition: transform .6s ease;
+  pointer-events: none;
+}
+.player-card:not(.no-hover):hover::after { transform: translateX(130%); }
 
 /* ── Variantes de couleur ── */
 .player-card.gold {

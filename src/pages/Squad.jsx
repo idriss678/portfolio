@@ -77,21 +77,23 @@ export default function Squad({ onOpenModal }) {
             </div>
           </div>
 
-          <div className="eq-side-block">
-            <h3>Staff</h3>
-            <div className="bench-grid">
-              {STAFF.map((p) => (
-                <div
-                  key={p.id}
-                  className="bench-card-wrap"
-                  title={p.name}
-                  onClick={() => onOpenModal(p.id)}
-                >
-                  <PlayerCard data={{ ...p, stats: p.cardStats }} sizeClass="pc-xs" />
-                </div>
-              ))}
+          {STAFF.length > 0 && (
+            <div className="eq-side-block">
+              <h3>Staff</h3>
+              <div className="bench-grid">
+                {STAFF.map((p) => (
+                  <div
+                    key={p.id}
+                    className="bench-card-wrap"
+                    title={p.name}
+                    onClick={() => onOpenModal(p.id)}
+                  >
+                    <PlayerCard data={{ ...p, stats: p.cardStats }} sizeClass="pc-xs" />
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
     </div>

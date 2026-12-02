@@ -158,6 +158,13 @@ body.app-visible { overflow: hidden; }
   border-radius: 4px;
 }
 
+/* ── Easter egg : Konami Code ── */
+body.konami-active #app { animation: konamiPulse 2.5s ease; }
+@keyframes konamiPulse {
+  0%, 100% { filter: none; }
+  50%      { filter: hue-rotate(50deg) saturate(1.7) brightness(1.15); }
+}
+
 /* ── Respecte la préférence système "réduire les animations" ── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

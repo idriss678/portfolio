@@ -2,10 +2,8 @@
 //  pages/Trophies.jsx — Succès débloqués en explorant le site
 // ─────────────────────────────────────────────────────────────
 import { ACHIEVEMENTS, getUnlockedAchievements } from '../utils/achievements.js'
-import PenaltyShootout from '../components/PenaltyShootout.jsx'
 
-/** @param {function} onShowToast */
-export default function Trophies({ onShowToast }) {
+export default function Trophies() {
   const unlocked = getUnlockedAchievements()
   const entries = Object.entries(ACHIEVEMENTS)
   const unlockedCount = entries.filter(([id]) => unlocked.has(id)).length
@@ -30,21 +28,6 @@ export default function Trophies({ onShowToast }) {
           )
         })}
       </div>
-
-      <h3
-        style={{
-          marginTop: '20px',
-          fontFamily: '"Barlow Condensed", sans-serif',
-          fontSize: '11px',
-          fontWeight: 800,
-          letterSpacing: '1.5px',
-          textTransform: 'uppercase',
-          color: 'var(--gold)',
-        }}
-      >
-        ⚽ Défi bonus : Tirs au but
-      </h3>
-      <PenaltyShootout onShowToast={onShowToast} />
     </div>
   )
 }

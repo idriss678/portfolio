@@ -16,7 +16,6 @@ export const ACHIEVEMENTS = {
   sbc:       { label: "Chef d'équipe",    desc: 'Compléter le Squad Build Challenge.',        icon: '🏆' },
   shopper:   { label: 'Investisseur',     desc: 'Acquérir la carte vedette de la Boutique.',  icon: '💰' },
   konami:    { label: 'Code Secret',      desc: 'Entrer le bon code au clavier...',           icon: '🕹️' },
-  penalty:   { label: 'Buteur',           desc: 'Marquer au moins 3 tirs au but sur 5.',       icon: '⚽' },
 }
 
 function readSet(key) {

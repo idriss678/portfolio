@@ -24,6 +24,7 @@ const TIMELINE = [
     date:  '2025 →',
     title: 'Epitech Bachelor',
     desc:  "Programme Bachelor en informatique. Spécialisation Data & IA, cybersécurité, développement web.",
+    current: true,
   },
 ]
 
@@ -59,11 +60,14 @@ export default function Club() {
 
         {/* ── Timeline parcours ── */}
         <div className="club-card">
-          <h3>Parcours</h3>
+          <h3>Mode Carrière</h3>
           <div className="timeline">
-            {TIMELINE.map(t => (
+            {TIMELINE.map((t, i) => (
               <div key={t.title} className="tl-item">
-                <div className="tl-date">{t.date}</div>
+                <div className="tl-date">
+                  <span className="tl-season">Saison {i + 1}</span> · {t.date}
+                  {t.current && <span className="tl-current">● En cours</span>}
+                </div>
                 <div className="tl-title">{t.title}</div>
                 <div className="tl-desc">{t.desc}</div>
                 {t.link && (

@@ -210,7 +210,7 @@ export default function App() {
       case 'club':
         return <Club />
       case 'trophies':
-        return <Trophies />
+        return <Trophies onShowToast={showToast} />
       case 'contact':
         return <Contact onShowToast={showToast} />
       default:

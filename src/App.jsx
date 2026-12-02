@@ -71,6 +71,27 @@ export default function App() {
   }, [hasSeenIntro])
 
   // ──────────────────────────────────────────────────────────────
+  //  Easter egg : Konami Code (↑↑↓↓←→←→ b a)
+  // ──────────────────────────────────────────────────────────────
+  useEffect(() => {
+    const KONAMI = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a']
+    let buffer = []
+
+    const handleKey = (e) => {
+      buffer = [...buffer, e.key].slice(-KONAMI.length)
+      if (buffer.join(',') === KONAMI.join(',')) {
+        buffer = []
+        if (unlockAchievement('konami')) celebrateUnlock('konami')
+        document.body.classList.add('konami-active')
+        setTimeout(() => document.body.classList.remove('konami-active'), 2500)
+      }
+    }
+
+    window.addEventListener('keydown', handleKey)
+    return () => window.removeEventListener('keydown', handleKey)
+  }, [])
+
+  // ──────────────────────────────────────────────────────────────
   //  Callbacks — passés aux composants enfants
   // ──────────────────────────────────────────────────────────────
 

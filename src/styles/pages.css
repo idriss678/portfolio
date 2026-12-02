@@ -302,6 +302,47 @@
 .trophy-icon              { font-size: 32px; margin-bottom: 8px; filter: grayscale(1); }
 .trophy-card.unlocked .trophy-icon { filter: none; }
 
+/* ── Mini-jeu : tirs au but ── */
+.penalty-game   { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-top: 18px; max-width: 420px; }
+.penalty-header { display: flex; justify-content: space-between; font-family: "Barlow Condensed", sans-serif; font-size: 13px; color: var(--dim); margin-bottom: 10px; }
+.penalty-goal {
+  position: relative; height: 110px; margin: 0 auto 14px; max-width: 260px;
+  border: 3px solid rgba(255,255,255,.5); border-bottom: none; border-radius: 4px 4px 0 0;
+  background: linear-gradient(180deg, rgba(255,255,255,.04), transparent);
+}
+.penalty-keeper {
+  position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%);
+  font-size: 28px; transition: left .35s cubic-bezier(.34,1.56,.64,1);
+}
+.penalty-keeper.zone-left   { left: 22%; }
+.penalty-keeper.zone-center { left: 50%; }
+.penalty-keeper.zone-right  { left: 78%; }
+.penalty-ball {
+  position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%);
+  font-size: 22px; animation: ballFly .5s ease-out both;
+}
+.penalty-ball.zone-left   { left: 22%; }
+.penalty-ball.zone-center { left: 50%; }
+.penalty-ball.zone-right  { left: 78%; }
+@keyframes ballFly { from { bottom: -30px; opacity: 0; } to { bottom: 4px; opacity: 1; } }
+.penalty-feedback {
+  text-align: center; font-family: "Barlow Condensed", sans-serif; font-size: 18px; font-weight: 900;
+  letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px;
+}
+.penalty-feedback.goal  { color: var(--green); }
+.penalty-feedback.saved { color: var(--red); }
+.penalty-zones { display: flex; gap: 8px; justify-content: center; }
+.penalty-zones button {
+  flex: 1; max-width: 120px; padding: 10px; border-radius: 6px; cursor: pointer;
+  background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); color: var(--text);
+  font-family: "Barlow Condensed", sans-serif; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; font-size: 12px;
+  transition: all .18s;
+}
+.penalty-zones button:hover { border-color: rgba(200,160,48,.35); color: var(--gold-l); }
+.penalty-done      { text-align: center; }
+.penalty-done-score { font-family: "Barlow Condensed", sans-serif; font-size: 32px; font-weight: 900; color: var(--gold-l); }
+.penalty-done-msg   { font-size: 13px; color: var(--dim); margin: 6px 0 12px; }
+
 /* ════════════════════════════════
    CLUB / HISTORIQUE
    ════════════════════════════════ */

@@ -12,16 +12,59 @@ import { projects, REVEAL_ORDER } from '../data/projectsData';
 import PlayerCard from './PlayerCard';
 import '../styles/PackOpening.css';
 
+// ── Astuces de l'écran de chargement (infos réelles, pas d'invention) ──
+const LOADING_TIPS = [
+  "Idriss est en 2ᵉ année de Bachelor Epitech, spécialisation IA & Data.",
+  "Save Your Friends, son bot Discord anti-harcèlement, modère déjà plusieurs serveurs (Regex + Detoxify + LLM Mistral local).",
+  "TARDIS prédit les retards SNCF (Random Forest, XGBoost) via un dashboard Streamlit.",
+  "CVRIE classe des images médicales et regroupe des témoignages patients par clustering non supervisé.",
+  "Stack principale : Python (pandas, scikit-learn, spaCy, Streamlit), JavaScript / React, Git.",
+  "Idriss recherche un stage d'avril à juillet 2027, suivi d'une alternance.",
+];
+
 /**
  * @param {function} onEnterApp — appelé par App.jsx pour afficher le portfolio
  */
 export default function PackOpening({ onEnterApp }) {
 
   // ── Machine à états de l'intro ────────────────────────────
+  // 'loading'     → écran de chargement + astuces, attend Entrée
   // 'pack'        → écran du pack, attend le clic
   // 'card-reveal' → révèle les cartes une par une
   // 'sbc-unlock'  → écran de transition final
-  const [phase, setPhase] = useState('pack');
+  const [phase, setPhase] = useState('loading');
+
+  // ── États de l'écran de chargement ────────────────────────
+  const [tipIdx, setTipIdx] = useState(0);
+  const [readyToContinue, setReadyToContinue] = useState(false);
+
+  useEffect(() => {
+    if (phase !== 'loading') return;
+
+    // Fait tourner les astuces toutes les 2.8s
+    const tipTimer = setInterval(() => {
+      setTipIdx((i) => (i + 1) % LOADING_TIPS.length);
+    }, 2800);
+
+    // Laisse un minimum de "temps de chargement" avant de pouvoir continuer
+    const readyTimer = setTimeout(() => setReadyToContinue(true), 1800);
+
+    return () => {
+      clearInterval(tipTimer);
+      clearTimeout(readyTimer);
+    };
+  }, [phase]);
+
+  useEffect(() => {
+    if (phase !== 'loading' || !readyToContinue) return;
+
+    const goToPack = () => setPhase('pack');
+    const handleKey = (e) => {
+      if (e.key === 'Enter' || e.key === ' ') goToPack();
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [phase, readyToContinue]);
 
   // ── États internes de l'écran pack ────────────────────────
   const [packShaking, setPackShaking] = useState(false);
@@ -153,6 +196,32 @@ export default function PackOpening({ onEnterApp }) {
   // ── Rendu ─────────────────────────────────────────────────
   return (
     <>
+      {/* ══════════════════════════════════════
+          ÉCRAN DE CHARGEMENT  (phase === 'loading')
+      ══════════════════════════════════════ */}
+      {phase === 'loading' && (
+        <div
+          id="loading-screen"
+          onClick={() => readyToContinue && setPhase('pack')}
+        >
+          <div className="loading-logo">
+            IDRISS FC <span>27</span>
+          </div>
+
+          <div className="loading-bar-track">
+            <div className="loading-bar-fill" />
+          </div>
+
+          <div className="loading-tip" key={tipIdx}>
+            {LOADING_TIPS[tipIdx]}
+          </div>
+
+          <div className={`loading-prompt${readyToContinue ? ' visible' : ''}`}>
+            Appuie sur Entrée ↵
+          </div>
+        </div>
+      )}
+
       {/* ══════════════════════════════════════
           ÉCRAN PACK  (phase === 'pack')
       ══════════════════════════════════════ */}

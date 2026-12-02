@@ -4,6 +4,51 @@
    ───────────────────────────────────────────── */
 
 /* ════════════════════════════════
+   ÉCRAN DE CHARGEMENT
+   ════════════════════════════════ */
+#loading-screen {
+  position: fixed; inset: 0; z-index: 9000;
+  background: radial-gradient(ellipse at center, #0d1a30 0%, #04070f 75%);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 22px;
+  cursor: default;
+}
+.loading-logo {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 34px; font-weight: 900; letter-spacing: 3px;
+  color: var(--text); text-transform: uppercase;
+  animation: pulseFade 2.4s ease-in-out infinite;
+}
+.loading-logo span { color: var(--gold-l); }
+.loading-bar-track {
+  width: 240px; height: 4px; border-radius: 2px;
+  background: rgba(255,255,255,.08); overflow: hidden;
+}
+.loading-bar-fill {
+  height: 100%; width: 40%; border-radius: 2px;
+  background: linear-gradient(90deg, var(--gold-d), var(--gold-l));
+  animation: loadingSweep 1.1s ease-in-out infinite;
+}
+@keyframes loadingSweep {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(350%); }
+}
+.loading-tip {
+  max-width: 480px; min-height: 36px;
+  text-align: center; padding: 0 16px;
+  font-size: 12.5px; line-height: 1.6; color: var(--dim);
+  animation: pgIn .4s ease both;
+}
+.loading-prompt {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 13px; font-weight: 700; letter-spacing: 1.5px;
+  color: var(--gold-l); text-transform: uppercase;
+  opacity: 0; transition: opacity .4s ease;
+}
+.loading-prompt.visible { opacity: 1; animation: pulseFade 1.6s ease-in-out infinite; }
+
+/* ════════════════════════════════
    ÉCRAN PACK
    ════════════════════════════════ */
 #pack-screen {

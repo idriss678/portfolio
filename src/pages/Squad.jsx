@@ -9,6 +9,31 @@ const TEAM_RATING = Math.round(
   TITULAIRES.reduce((sum, p) => sum + p.rating, 0) / TITULAIRES.length
 )
 
+const TEAM_COLLECTIF = Math.round(
+  TITULAIRES.reduce((sum, p) => sum + p.stats6.collectif, 0) / TITULAIRES.length
+)
+
+/** Nombre de techs en commun entre deux joueurs (comparaison insensible à la casse). */
+function sharedTagCount(a, b) {
+  const setA = new Set(a.tags.map((t) => t.toLowerCase()))
+  return b.tags.filter((t) => setA.has(t.toLowerCase())).length
+}
+
+// Paires de titulaires qui partagent au moins une techno → ligne de collectif.
+const COLLECTIF_LINKS = []
+for (let i = 0; i < TITULAIRES.length; i++) {
+  for (let j = i + 1; j < TITULAIRES.length; j++) {
+    const shared = sharedTagCount(TITULAIRES[i], TITULAIRES[j])
+    if (shared > 0) {
+      COLLECTIF_LINKS.push({
+        from: TITULAIRES[i],
+        to: TITULAIRES[j],
+        strength: shared >= 2 ? 'forte' : 'moyenne',
+      })
+    }
+  }
+}
+
 /**
  * @param {function} onOpenModal — ouvre la modale d'un joueur (id)
  */
@@ -23,6 +48,7 @@ export default function Squad({ onOpenModal }) {
         <div className="eq-meta">
           <div className="formation-badge">4-3-3</div>
           <div className="chem-info">Chimie <span>33/33</span></div>
+          <div className="chem-info">Collectif <span>{TEAM_COLLECTIF}</span></div>
           <div className="rating-info">Note <strong>{TEAM_RATING}</strong> ★★★★★</div>
         </div>
       </div>
@@ -35,6 +61,18 @@ export default function Squad({ onOpenModal }) {
             <div className="pitch-circle" />
             <div className="pitch-box-top" />
             <div className="pitch-box-bot" />
+
+            {/* Liens de collectif : une ligne par paire de titulaires qui partage une techno */}
+            <svg className="collectif-links" viewBox="0 0 100 100" preserveAspectRatio="none">
+              {COLLECTIF_LINKS.map((l, i) => (
+                <line
+                  key={i}
+                  x1={parseFloat(l.from.slot.left)} y1={parseFloat(l.from.slot.top)}
+                  x2={parseFloat(l.to.slot.left)} y2={parseFloat(l.to.slot.top)}
+                  className={`collectif-line ${l.strength}`}
+                />
+              ))}
+            </svg>
 
             {TITULAIRES.map((p) => (
               <div

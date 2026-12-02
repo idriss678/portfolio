@@ -1,0 +1,29 @@
+/* ─────────────────────────────────────────────
+   HoloCard.css — reflet holographique au survol
+   ───────────────────────────────────────────── */
+.holo-card {
+  --holo-x: 50%;
+  --holo-y: 50%;
+  --holo-rx: 0deg;
+  --holo-ry: 0deg;
+  --holo-opacity: 0;
+  position: relative;
+  display: inline-block;
+  perspective: 700px;
+}
+.holo-card .player-card {
+  transform: rotateX(var(--holo-rx)) rotateY(var(--holo-ry));
+  transition: transform .15s ease-out;
+}
+.holo-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  pointer-events: none;
+  opacity: var(--holo-opacity);
+  transition: opacity .25s ease;
+  mix-blend-mode: overlay;
+  background:
+    radial-gradient(circle at var(--holo-x) var(--holo-y), rgba(255,255,255,.6) 0%, rgba(255,255,255,.15) 18%, transparent 45%),
+    linear-gradient(115deg, transparent 20%, rgba(140,200,255,.3) 35%, rgba(255,200,140,.3) 50%, rgba(170,255,210,.3) 65%, transparent 80%);
+}

@@ -2,7 +2,7 @@
 //  pages/MonPro.jsx — Carte pro + compétences + infos
 // ─────────────────────────────────────────────────────────────
 import { useState, useEffect } from 'react'
-import PlayerCard from '../components/PlayerCard.jsx'
+import HoloCard from '../components/HoloCard.jsx'
 import { idriss_pro, CV_PDF } from '../data/projectsData.js'
 
 const BIO_ITEMS = [
@@ -58,7 +58,7 @@ export default function MonPro({ onShowToast }) {
         {/* ── Colonne carte + bouton CV ── */}
         <div className="monpro-card-col">
           <div className="mp-card-anim">
-            <PlayerCard data={idriss_pro} sizeClass="pc-lg" noHover />
+            <HoloCard data={idriss_pro} sizeClass="pc-lg" />
           </div>
           <button className="mp-cv-btn" onClick={handleDownloadCV}>
             <DownloadIcon />

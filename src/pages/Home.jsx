@@ -2,6 +2,7 @@
 //  pages/Home.jsx
 // ─────────────────────────────────────────────────────────────
 import { useState, useEffect } from 'react'
+import GithubStats from '../components/GithubStats.jsx'
 
 // ── Données statiques extraites du HTML original ──────────────
 const SEASON_SKILLS = [
@@ -116,6 +117,8 @@ export default function Home() {
             </div>
           ))}
         </div>
+
+        <GithubStats />
 
       </div>
     </div>

@@ -74,14 +74,48 @@
 .rating-info         { font-family: "Barlow Condensed", sans-serif; font-size: 13px; color: var(--dim); }
 .rating-info strong  { color: var(--gold-l); }
 
-/* Zone qui absorbe tout l'espace vertical restant et centre le terrain */
+/* Zone qui absorbe tout l'espace vertical restant : terrain + banc/staff */
 .eq-body {
   flex: 1;
   min-height: 0;
   display: flex;
+  gap: 14px;
+}
+.eq-pitch-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
   align-items: center;
   justify-content: center;
   container-type: size;
+}
+
+/* ── Banc / Staff ── */
+.eq-side {
+  width: 220px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  padding: 2px;
+}
+.eq-side-block h3 {
+  font-family: "Barlow Condensed", sans-serif; font-size: 11px; font-weight: 800;
+  letter-spacing: 1.5px; text-transform: uppercase; color: var(--dim);
+  margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+}
+.eq-side-count {
+  background: rgba(255,255,255,.08); border-radius: 3px; padding: 0 5px;
+  font-size: 10px; color: var(--text);
+}
+.bench-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.bench-card-wrap { cursor: pointer; }
+.captain-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 11px; height: 11px; margin-left: 3px; border-radius: 50%;
+  background: var(--gold-l); color: #000; font-size: 7px; font-weight: 900;
+  vertical-align: middle;
 }
 
 .pitch {
@@ -414,23 +448,43 @@
     width: 100% !important;
   }
 
-  /* Équipe / Terrain Mobile : On crée un défilement horizontal fluide */
+  /* Équipe Mobile : le terrain devient une liste de cartes qui défile */
   .equipe-page {
-    overflow-x: auto !important;
+    overflow-y: auto !important;
     padding: 10px !important;
   }
   .eq-body {
-    justify-content: flex-start !important;
+    flex-direction: column !important;
   }
   .eq-header {
     flex-direction: column !important;
     align-items: flex-start !important;
     gap: 6px !important;
   }
+  .eq-pitch-wrap { container-type: normal !important; }
   .pitch {
-    width: 780px !important; /* Largeur fixe pour garder le format terrain de foot */
-    height: 520px !important;
-    max-width: none !important;
+    position: static !important;
+    width: 100% !important; height: auto !important; max-width: none !important;
+    aspect-ratio: auto !important;
+    display: flex !important; flex-wrap: nowrap !important;
+    gap: 10px !important;
+    overflow-x: auto !important; overflow-y: hidden !important;
+    padding: 14px !important;
     margin: 5px 0 !important;
+    background: var(--card) !important;
+    box-shadow: none !important;
+  }
+  .pitch-line-h, .pitch-circle, .pitch-box-top, .pitch-box-bot, .pitch::after {
+    display: none !important;
+  }
+  .pitch-slot {
+    position: static !important;
+    transform: none !important;
+    flex-shrink: 0 !important;
+  }
+  .eq-side {
+    width: 100% !important;
+    flex-direction: row !important;
+    overflow-x: auto !important;
   }
 }

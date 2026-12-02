@@ -65,6 +65,24 @@ export default function Modal({ project, onClose }) {
             ))}
           </div>
 
+          {/* Rôle / résultat / statut — uniquement sur les fiches de l'effectif */}
+          {(project.role || project.result) && (
+            <div className="bio-grid" style={{ margin: '10px 0' }}>
+              {project.role && (
+                <div className="bi">
+                  <div className="bil">Rôle</div>
+                  <div className="biv" style={{ fontSize: '12px' }}>{project.role}</div>
+                </div>
+              )}
+              {project.result && (
+                <div className="bi">
+                  <div className="bil">Résultat</div>
+                  <div className="biv" style={{ fontSize: '12px' }}>{project.result}</div>
+                </div>
+              )}
+            </div>
+          )}
+
           {/* Stats détaillées */}
           <div className="modal-stats-grid">
             {project.detStats.map((s, i) => (
@@ -75,16 +93,26 @@ export default function Modal({ project, onClose }) {
             ))}
           </div>
 
-          {/* Lien GitHub */}
-                    <a
-            className="modal-link"
-            href={project.github}
-            target="_blank"
-            rel="noreferrer"
-            >
-            <GitHubIcon />
-            Voir sur GitHub
-            </a>
+          {/* Liens — gère à la fois l'ancien format (github) et le nouveau (links.repo/demo) */}
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            {project.links?.repo && (
+              <a className="modal-link" href={project.links.repo} target="_blank" rel="noreferrer">
+                <GitHubIcon />
+                Voir le code
+              </a>
+            )}
+            {project.links?.demo && (
+              <a className="modal-link" href={project.links.demo} target="_blank" rel="noreferrer">
+                Voir la démo →
+              </a>
+            )}
+            {!project.links && project.github && (
+              <a className="modal-link" href={project.github} target="_blank" rel="noreferrer">
+                <GitHubIcon />
+                Voir sur GitHub
+              </a>
+            )}
+          </div>
         </div>
 
       </div>

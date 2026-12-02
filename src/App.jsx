@@ -21,6 +21,7 @@ import Trophies    from './pages/Trophies.jsx'
 import Contact     from './pages/Contact.jsx'
 
 import { projects } from './data/projectsData.js'
+import { ALL_PLAYERS } from './data/squad.js'
 import { unlockAchievement, ACHIEVEMENTS, recordPageVisit, recordProjectOpened } from './utils/achievements.js'
 import { playBlip } from './utils/sound.js'
 
@@ -113,11 +114,11 @@ export default function App() {
     if (recordPageVisit(page)) celebrateUnlock('explorer')
   }
 
-  /** Ouvre la modale d'un projet (et suit la progression du succès "Collectionneur") */
-  const openModal = (projectId) => {
-    const p = projects[projectId]
+  /** Ouvre la modale d'un projet ou d'un joueur de l'effectif */
+  const openModal = (id) => {
+    const p = projects[id] ?? ALL_PLAYERS[id]
     if (p) setModalProject(p)
-    if (recordProjectOpened(projectId, Object.keys(projects).length)) celebrateUnlock('collector')
+    if (recordProjectOpened(id, Object.keys(projects).length)) celebrateUnlock('collector')
   }
 
   /** Ferme la modale */

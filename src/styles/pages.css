@@ -133,16 +133,6 @@
     repeating-linear-gradient(0deg, rgba(0,0,0,.06) 0, rgba(0,0,0,.06) 38px, transparent 38px, transparent 76px),
     linear-gradient(160deg, #1f7a28 0%, #14591c 30%, #0d3a12 60%, #1a6a22 85%, #0f4416 100%) !important;
 }
-.pitch::after {
-  content: "";
-  position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(100deg, transparent 46%, rgba(42,208,240,.12) 50%, transparent 54%);
-  animation: pitchScan 7s ease-in-out infinite;
-}
-@keyframes pitchScan {
-  0%, 100% { transform: translateX(-30%); }
-  50%      { transform: translateX(30%); }
-}
 /* Object-fit "contain" : le terrain remplit tout l'espace dispo (largeur OU hauteur,
    selon ce qui est le plus contraignant) sans jamais déformer son ratio de terrain. */
 @supports (container-type: size) {
@@ -484,7 +474,7 @@
     background: var(--card) !important;
     box-shadow: none !important;
   }
-  .pitch-line-h, .pitch-circle, .pitch-box-top, .pitch-box-bot, .pitch::after {
+  .pitch-line-h, .pitch-circle, .pitch-box-top, .pitch-box-bot {
     display: none !important;
   }
   .pitch-slot {

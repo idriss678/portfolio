@@ -129,13 +129,11 @@ body.app-visible { overflow: hidden; }
 }
 .nav-item:hover  { background: rgba(255,255,255,.07); color: var(--text); }
 .nav-item.active {
-  background: linear-gradient(135deg, rgba(200,160,48,.16), rgba(42,208,240,.07));
+  background: rgba(200,160,48,.14);
   color: var(--gold-l);
-  box-shadow: inset 0 0 14px rgba(200,160,48,.14);
 }
 .nav-item.active::before { transform: scaleY(1); }
-.nav-item.active svg     { filter: drop-shadow(0 0 4px rgba(240,192,80,.6)); }
-.nav-item svg    { width: 18px; height: 18px; transition: filter .18s; }
+.nav-item svg    { width: 18px; height: 18px; }
 .sb-sep          { width: 32px; height: 1px; background: var(--border); margin: 2px 0; }
 
 .main        { flex: 1; display: flex; flex-direction: column; overflow: hidden; min-width: 0; }
@@ -228,16 +226,9 @@ body.app-visible { overflow: hidden; }
 }
 
 .content     { flex: 1; overflow: hidden; position: relative; }
-.content::before {
-  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background-image:
-    linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
-  background-size: 46px 46px;
-}
-.page        { position: absolute; inset: 0; overflow: auto; padding: 16px; display: none; z-index: 1; }
+.page        { position: absolute; inset: 0; overflow: auto; padding: 16px; display: none; }
 .page.active { display: block;  animation: pgIn .25s ease; }
-.page-flex        { display: none; gap: 0; position: relative; z-index: 1; }
+.page-flex        { display: none; gap: 0; }
 .page-flex.active { display: flex; animation: pgIn .25s ease; }
 
 .ptitle {
@@ -254,7 +245,6 @@ body.app-visible { overflow: hidden; }
   content: "";
   position: absolute; left: 0; top: 2px; bottom: 2px; width: 4px; border-radius: 2px;
   background: linear-gradient(180deg, var(--gold-l), var(--accent));
-  box-shadow: 0 0 12px rgba(240,192,80,.5);
 }
 
 /* ── Accessibilité : focus clavier visible partout ── */

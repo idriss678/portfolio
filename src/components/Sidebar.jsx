@@ -3,6 +3,8 @@
 //  Barre de navigation latérale.
 //  Styles : global.css (importé dans main.jsx — pas de ré-import)
 // ─────────────────────────────────────────────────────────────
+import { useRef } from 'react'
+import { playBlip } from '../utils/sound.js'
 
 // ── Configuration de la nav (ordre d'affichage) ───────────────
 // type 'sep' = séparateur visuel
@@ -80,7 +82,33 @@ const NAV_ICONS = {
  * @param {string}   activePage  — page courante (ex: 'home')
  * @param {function} onNavigate  — callback(pageName) appelé au clic
  */
+// Liste à plat des pages navigables (sans les séparateurs), pour la navigation flèches.
+const NAV_ITEMS = NAV_CONFIG.filter((item) => item.type === 'item');
+
 export default function Sidebar({ activePage, onNavigate }) {
+  // Un ref par bouton navigable, pour déplacer le vrai focus clavier (roving tabindex).
+  const btnRefs = useRef([]);
+  btnRefs.current = [];
+  const setBtnRef = (el) => { if (el) btnRefs.current.push(el); };
+
+  /** Navigation façon menu de jeu : flèches pour se déplacer, Entrée/Espace pour valider. */
+  const handleKeyDown = (e, idx) => {
+    const isNext = e.key === 'ArrowDown' || e.key === 'ArrowRight';
+    const isPrev = e.key === 'ArrowUp' || e.key === 'ArrowLeft';
+
+    if (isNext || isPrev) {
+      e.preventDefault();
+      const count = NAV_ITEMS.length;
+      const nextIdx = isNext ? (idx + 1) % count : (idx - 1 + count) % count;
+      btnRefs.current[nextIdx]?.focus();
+      playBlip('move');
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onNavigate(NAV_ITEMS[idx].page);
+      playBlip('select');
+    }
+  };
+
   return (
     <nav className="sidebar">
 
@@ -112,11 +140,15 @@ export default function Sidebar({ activePage, onNavigate }) {
           return <div key={`sep-${idx}`} className="sb-sep" />;
         }
 
+        const navIdx = NAV_ITEMS.indexOf(item);
+
         return (
           <button
             key={item.page}
+            ref={setBtnRef}
             className={`nav-item${activePage === item.page ? ' active' : ''}`}
-            onClick={() => onNavigate(item.page)}
+            onClick={() => { onNavigate(item.page); playBlip('select'); }}
+            onKeyDown={(e) => handleKeyDown(e, navIdx)}
             aria-label={item.label}
             aria-current={activePage === item.page ? 'page' : undefined}
           >

@@ -8,7 +8,7 @@ import { playBlip } from '../utils/sound.js'
 
 // ── Configuration de la nav (ordre d'affichage) ───────────────
 // type 'sep' = séparateur visuel
-const NAV_CONFIG = [
+export const NAV_CONFIG = [
   { type: 'item', page: 'home',       label: 'Accueil'  },
   { type: 'item', page: 'equipe',     label: 'Équipe'   },
   { type: 'sep' },

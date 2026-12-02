@@ -9,6 +9,7 @@ import Sidebar     from './components/Sidebar.jsx'
 import Topbar      from './components/Topbar.jsx'
 import Toast       from './components/Toast.jsx'
 import Modal       from './components/Modal.jsx'
+import CommandPalette from './components/CommandPalette.jsx'
 
 import Home        from './pages/Home.jsx'
 import Squad       from './pages/Squad.jsx'
@@ -53,6 +54,9 @@ export default function App() {
   // ── Modale projet ─────────────────────────────────────────────
   const [modalProject, setModalProject] = useState(null)
 
+  // ── Palette de commandes (Ctrl/Cmd+K) ─────────────────────────
+  const [cmdkOpen, setCmdkOpen] = useState(false)
+
   // ──────────────────────────────────────────────────────────────
   //  Effet : body.app-visible + fade-in #app quand l'appli s'affiche
   // ──────────────────────────────────────────────────────────────
@@ -88,6 +92,20 @@ export default function App() {
       }
     }
 
+    window.addEventListener('keydown', handleKey)
+    return () => window.removeEventListener('keydown', handleKey)
+  }, [])
+
+  // ──────────────────────────────────────────────────────────────
+  //  Palette de commandes : Ctrl/Cmd+K bascule l'ouverture
+  // ──────────────────────────────────────────────────────────────
+  useEffect(() => {
+    const handleKey = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        setCmdkOpen((v) => !v)
+      }
+    }
     window.addEventListener('keydown', handleKey)
     return () => window.removeEventListener('keydown', handleKey)
   }, [])
@@ -216,7 +234,7 @@ export default function App() {
       <Sidebar activePage={activePage} onNavigate={navigateTo} />
 
       <div className="main">
-        <Topbar coins={coins} />
+        <Topbar coins={coins} onOpenCmdk={() => setCmdkOpen(true)} />
 
         <div className="content">
           {renderPage()}
@@ -228,6 +246,13 @@ export default function App() {
 
       {/* Null si pas de projet sélectionné */}
       <Modal project={modalProject} onClose={closeModal} />
+
+      <CommandPalette
+        open={cmdkOpen}
+        onClose={() => setCmdkOpen(false)}
+        onNavigate={navigateTo}
+        onOpenPlayer={openModal}
+      />
 
     </div>
   )

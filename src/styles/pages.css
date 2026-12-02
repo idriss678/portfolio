@@ -5,6 +5,24 @@
    ───────────────────────────────────────────── */
 
 /* ════════════════════════════════
+   PANNEAUX GÉNÉRIQUES — liseré dégradé partagé
+   ════════════════════════════════ */
+.hcard, .club-card, .cblock, .info-block,
+.sbc-inventory, .sbc-submit-area, .sbc-reward,
+.boutique-more, .boutique-featured {
+  position: relative;
+}
+.hcard::before, .club-card::before, .cblock::before, .info-block::before,
+.sbc-inventory::before, .sbc-submit-area::before, .sbc-reward::before,
+.boutique-more::before, .boutique-featured::before {
+  content: "";
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--gold-l));
+  opacity: .45;
+  pointer-events: none;
+}
+
+/* ════════════════════════════════
    HOME
    ════════════════════════════════ */
 .home-grid {
@@ -158,6 +176,7 @@
 .sbc-progress-text       { font-family: "Barlow Condensed", sans-serif; font-size: 12px; color: var(--dim); margin-bottom: 10px; }
 
 .btn-sbc-submit {
+  position: relative; overflow: hidden;
   width: 100%;
   background: linear-gradient(90deg, var(--gold-d), var(--gold));
   color: rgba(0,0,0,.85);
@@ -266,7 +285,7 @@
 .b-price            { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
 .b-coins            { font-family: "Barlow Condensed", sans-serif; font-size: 22px; font-weight: 900; color: var(--gold-l); display: flex; align-items: center; gap: 6px; }
 .b-price-label      { font-size: 11px; color: var(--dim); }
-.btn-buy            { background: linear-gradient(90deg, var(--gold-d), var(--gold)); color: rgba(0,0,0,.85); font-family: "Barlow Condensed", sans-serif; font-size: 13px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; padding: 10px 24px; border: none; border-radius: 6px; cursor: pointer; transition: all .18s; }
+.btn-buy            { position: relative; overflow: hidden; background: linear-gradient(90deg, var(--gold-d), var(--gold)); color: rgba(0,0,0,.85); font-family: "Barlow Condensed", sans-serif; font-size: 13px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; padding: 10px 24px; border: none; border-radius: 6px; cursor: pointer; transition: all .18s; }
 .btn-buy:hover      { transform: translateY(-2px); box-shadow: 0 5px 14px rgba(197,160,48,.35); }
 .btn-buy.bought     { background: linear-gradient(90deg,#005a18,#00a030); color: #fff; }
 .btn-buy:disabled   { opacity: .65; cursor: default; transform: none; box-shadow: none; }
@@ -329,8 +348,20 @@
 .flabel              { display: block; font-family: "Barlow Condensed", sans-serif; font-size: 9px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--dim); margin-bottom: 3px; }
 .finput              { width: 100%; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08); border-radius: 4px; padding: 8px 10px; color: var(--text); font-family: "Barlow", sans-serif; font-size: 12px; outline: none; transition: border-color .18s; resize: none; margin-bottom: 8px; }
 .finput:focus        { border-color: rgba(197,160,48,.3); }
-.btn-send            { width: 100%; background: var(--gold); color: rgba(0,0,0,.85); font-family: "Barlow Condensed", sans-serif; font-size: 13px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; padding: 9px; border: none; border-radius: 4px; cursor: pointer; transition: all .18s; }
+.btn-send            { position: relative; overflow: hidden; width: 100%; background: var(--gold); color: rgba(0,0,0,.85); font-family: "Barlow Condensed", sans-serif; font-size: 13px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; padding: 9px; border: none; border-radius: 4px; cursor: pointer; transition: all .18s; }
 .btn-send:hover      { background: var(--gold-l); }
+
+/* ════════════════════════════════
+   BOUTONS — balayage lumineux au survol
+   ════════════════════════════════ */
+.btn-buy::after, .btn-send::after, .btn-sbc-submit.ready::after {
+  content: "";
+  position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+  background: linear-gradient(115deg, transparent, rgba(255,255,255,.4), transparent);
+  transform: skewX(-20deg);
+  transition: left .5s ease;
+}
+.btn-buy:hover::after, .btn-send:hover::after, .btn-sbc-submit.ready:hover::after { left: 130%; }
 
 @media (max-width: 768px) {
   

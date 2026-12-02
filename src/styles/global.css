@@ -13,12 +13,15 @@
   --gold:   #c8a030;
   --gold-l: #f0c050;
   --gold-d: #9a7820;
+  --accent:   #2ad0f0; /* accent "tech/data" — nav et en-têtes uniquement, jamais les cartes */
+  --accent-d: #1590b0;
   --green:  #00c853;
   --red:    #e53935;
   --purple: #b040d8;
   --text:   #e8eeff;
   --dim:    #6878a8;
   --border: rgba(255,255,255,0.07);
+  --glass-border: rgba(255,255,255,.09);
 }
 
 /* ── Base ── */
@@ -86,8 +89,11 @@ body.app-visible { overflow: hidden; }
 /* ── Sidebar (PC) ── */
 .sidebar {
   width: 68px;
-  background: linear-gradient(180deg, #0f1d32 0%, var(--nav) 45%, #081120 100%);
-  border-right: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(18,33,56,.8) 0%, rgba(10,20,34,.88) 45%, rgba(6,13,24,.92) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-right: 1px solid var(--glass-border);
+  box-shadow: 6px 0 30px rgba(0,0,0,.35);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -97,13 +103,14 @@ body.app-visible { overflow: hidden; }
   flex-shrink: 0;
 }
 .sb-logo           { margin-bottom: 12px; margin-top: 4px; }
-.sb-logo svg       { width: 38px; height: 38px; }
+.sb-logo svg       { width: 38px; height: 38px; filter: drop-shadow(0 0 6px rgba(200,160,48,.45)); }
 .nav-item {
+  position: relative;
   width: 52px; height: 52px;
   display: flex; flex-direction: column;
   align-items: center; justify-content: center;
   gap: 3px;
-  border-radius: 8px;
+  border-radius: 10px;
   cursor: pointer;
   transition: all .18s;
   color: var(--dim);
@@ -112,26 +119,52 @@ body.app-visible { overflow: hidden; }
   letter-spacing: .5px; text-transform: uppercase;
   border: none; background: transparent;
 }
-.nav-item:hover  { background: rgba(255,255,255,.06); color: var(--text); }
-.nav-item.active { background: rgba(200,160,48,.14);  color: var(--gold-l); }
-.nav-item svg    { width: 18px; height: 18px; }
+.nav-item::before {
+  content: "";
+  position: absolute; left: -6px; top: 8px; bottom: 8px; width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--accent), var(--gold-l));
+  transform: scaleY(0);
+  transition: transform .25s ease;
+}
+.nav-item:hover  { background: rgba(255,255,255,.07); color: var(--text); }
+.nav-item.active {
+  background: linear-gradient(135deg, rgba(200,160,48,.16), rgba(42,208,240,.07));
+  color: var(--gold-l);
+  box-shadow: inset 0 0 14px rgba(200,160,48,.14);
+}
+.nav-item.active::before { transform: scaleY(1); }
+.nav-item.active svg     { filter: drop-shadow(0 0 4px rgba(240,192,80,.6)); }
+.nav-item svg    { width: 18px; height: 18px; transition: filter .18s; }
 .sb-sep          { width: 32px; height: 1px; background: var(--border); margin: 2px 0; }
 
 .main        { flex: 1; display: flex; flex-direction: column; overflow: hidden; min-width: 0; }
 .topbar {
-  height: 48px;
-  background: linear-gradient(180deg, #101f36 0%, var(--nav) 100%);
-  border-bottom: 1px solid var(--border);
-  box-shadow: 0 2px 12px rgba(0,0,0,.25);
+  position: relative;
+  height: 52px;
+  background: linear-gradient(180deg, rgba(18,33,56,.85) 0%, rgba(10,20,34,.9) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 2px 20px rgba(0,0,0,.3);
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 16px;
   flex-shrink: 0;
 }
-.tb-club     { font-family: "Barlow Condensed", sans-serif; font-size: 18px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; }
-.coins-wrap  { display: flex; align-items: center; gap: 6px; font-family: "Barlow Condensed", sans-serif; font-size: 16px; font-weight: 800; color: var(--gold-l); }
-.coin-icon   { width: 14px; height: 14px; background: radial-gradient(circle at 35% 35%, var(--gold-l), var(--gold-d)); border-radius: 50%; border: 1.5px solid var(--gold-l); }
+.topbar::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(240,192,80,.55), rgba(42,208,240,.4), transparent);
+}
+.tb-club     { font-family: "Barlow Condensed", sans-serif; font-size: 18px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; text-shadow: 0 0 18px rgba(240,192,80,.25); }
+.coins-wrap  {
+  display: flex; align-items: center; gap: 6px;
+  font-family: "Barlow Condensed", sans-serif; font-size: 16px; font-weight: 800; color: var(--gold-l);
+  background: rgba(240,192,80,.08); border: 1px solid rgba(240,192,80,.18);
+  border-radius: 6px; padding: 4px 10px;
+}
+.coin-icon   { width: 14px; height: 14px; background: radial-gradient(circle at 35% 35%, var(--gold-l), var(--gold-d)); border-radius: 50%; border: 1.5px solid var(--gold-l); box-shadow: 0 0 8px rgba(240,192,80,.5); }
 .tb-user     { font-size: 11px; color: var(--dim); font-family: "Barlow Condensed", sans-serif; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
 .sound-toggle {
   display: flex; align-items: center; justify-content: center;
@@ -143,13 +176,34 @@ body.app-visible { overflow: hidden; }
 .sound-toggle:hover { color: var(--gold-l); border-color: rgba(200,160,48,.3); }
 
 .content     { flex: 1; overflow: hidden; position: relative; }
-.page        { position: absolute; inset: 0; overflow: auto; padding: 16px; display: none; }
+.content::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+  background-size: 46px 46px;
+}
+.page        { position: absolute; inset: 0; overflow: auto; padding: 16px; display: none; z-index: 1; }
 .page.active { display: block;  animation: pgIn .25s ease; }
-.page-flex        { display: none; gap: 0; }
+.page-flex        { display: none; gap: 0; position: relative; z-index: 1; }
 .page-flex.active { display: flex; animation: pgIn .25s ease; }
 
-.ptitle      { font-family: "Barlow Condensed", sans-serif; font-size: 26px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px; }
-.ptitle span { color: var(--gold); }
+.ptitle {
+  position: relative;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 28px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase;
+  margin-bottom: 18px; padding-left: 18px;
+}
+.ptitle span {
+  background: linear-gradient(90deg, var(--gold-l), var(--accent));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.ptitle::before {
+  content: "";
+  position: absolute; left: 0; top: 2px; bottom: 2px; width: 4px; border-radius: 2px;
+  background: linear-gradient(180deg, var(--gold-l), var(--accent));
+  box-shadow: 0 0 12px rgba(240,192,80,.5);
+}
 
 /* ── Accessibilité : focus clavier visible partout ── */
 :focus-visible {
@@ -193,4 +247,10 @@ body.konami-active #app { animation: konamiPulse 2.5s ease; }
     height: 100% !important;
     flex: 1 !important;
   }
+  .nav-item::before {
+    left: 50% !important; top: auto !important; bottom: 2px !important;
+    width: 60% !important; height: 3px !important;
+    transform: translateX(-50%) scaleX(0) !important;
+  }
+  .nav-item.active::before { transform: translateX(-50%) scaleX(1) !important; }
 }

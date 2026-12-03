@@ -146,10 +146,10 @@ export default function Contact({ onShowToast }) {
           <button
             onClick={handleResetPack}
             style={{
-              background:   'rgba(255,255,255,0.05)',
-              border:       '1px solid rgba(255,255,255,0.1)',
-              borderRadius: '5px',
-              padding:      '6px 12px',
+              background:   '#fff',
+              border:       '1px solid rgba(15,23,42,0.12)',
+              borderRadius: '999px',
+              padding:      '6px 14px',
               color:        'var(--dim)',
               fontFamily:   '"Barlow Condensed", sans-serif',
               fontSize:     '11px',

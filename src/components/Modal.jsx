@@ -5,7 +5,7 @@
 //  Stratégie de rendu :
 //  - Si project === null  → return null (pas dans le DOM)
 //  - Si project !== null  → rendu avec className="modal-overlay active"
-//    → l'animation .modal-content { animation: modalBounce } se joue
+//    → l'animation .modal-content { animation: modalIn } se joue
 //      à chaque montage (comportement identique à l'original)
 //
 //  Styles : pages.css (importé dans main.jsx)
@@ -71,13 +71,13 @@ export default function Modal({ project, onClose }) {
               {project.role && (
                 <div className="bi">
                   <div className="bil">Rôle</div>
-                  <div className="biv" style={{ fontSize: '12px' }}>{project.role}</div>
+                  <div className="biv" style={{ fontSize: '15px' }}>{project.role}</div>
                 </div>
               )}
               {project.result && (
                 <div className="bi">
                   <div className="bil">Résultat</div>
-                  <div className="biv" style={{ fontSize: '12px' }}>{project.result}</div>
+                  <div className="biv" style={{ fontSize: '15px' }}>{project.result}</div>
                 </div>
               )}
             </div>

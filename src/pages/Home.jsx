@@ -3,6 +3,12 @@
 // ─────────────────────────────────────────────────────────────
 import { useState, useEffect } from 'react'
 import GithubStats from '../components/GithubStats.jsx'
+import HoloCard from '../components/HoloCard.jsx'
+import { idriss_pro } from '../data/projectsData.js'
+import { TITULAIRES, BANC } from '../data/squad.js'
+
+// Compté depuis l'effectif réel (le rôle de délégué n'est pas un projet).
+const PROJECT_COUNT = [...TITULAIRES, ...BANC].filter((p) => p.type !== 'Leadership').length
 
 // ── Données statiques extraites du HTML original ──────────────
 const SEASON_SKILLS = [
@@ -22,16 +28,16 @@ const OBJECTIFS = [
 ]
 
 const STAT_CHIPS = [
-  { v: '8',  l: 'Projets'  },
+  { v: String(PROJECT_COUNT), l: 'Projets' },
   { v: '6+', l: 'Langages' },
   { v: '83', l: 'OVR'      },
   { v: 'B2', l: 'Anglais'  },
 ]
 
 const ACTIVITIES = [
-  { color: 'var(--gold-l)', text: 'CVRIE — IA médicale : classification d’images & clustering', date: '2026' },
+  { color: 'var(--accent)', text: 'CVRIE — IA médicale : classification d’images & clustering', date: '2026' },
   { color: 'var(--purple)', text: 'Save Your Friends — Bot NLP anti-harcèlement (Mistral LLM)',   date: '2026' },
-  { color: 'var(--gold)',   text: 'TARDIS — Prédiction retards SNCF, Dashboard Streamlit ML',     date: '2026' },
+  { color: '#d4a017',       text: 'TARDIS — Prédiction retards SNCF, Dashboard Streamlit ML',     date: '2026' },
   { color: '#7080e8',       text: 'Alice in Wonderland — Moteur NLP, similarité cosinus',          date: '2026' },
   { color: 'var(--green)',  text: 'Product Design — DRIPDAY, app sociale de gestion de dressing',  date: '2026' },
   { color: 'var(--red)',    text: 'Hack & Juice — Pentest OWASP, audit cybersécurité',             date: '2026' },
@@ -55,21 +61,27 @@ export default function Home() {
 
         {/* ── Carte de bienvenue ── */}
         <div className="hcard welcome-card">
-          <h2>Idriss <span>Abdellaoui</span></h2>
-          <p>
-            Étudiant en 1ère année à{' '}
-            <strong style={{ color: 'var(--text)' }}>Epitech</strong>, orienté vers
-            l'ingénierie des données et l'Intelligence Artificielle. Passionné par les
-            modèles prédictifs, la cybersécurité et la conception de produits.
-            Recherche un stage d'avril à juillet 2027, puis une alternance.
-          </p>
-          <div className="stat-chips">
-            {STAT_CHIPS.map(chip => (
-              <div key={chip.l} className="chip">
-                <div className="cv">{chip.v}</div>
-                <div className="cl">{chip.l}</div>
-              </div>
-            ))}
+          <div className="welcome-text">
+            <div className="welcome-kicker">Joueur vedette · Saison 2026-27</div>
+            <h2>Idriss <span>Abdellaoui</span></h2>
+            <p>
+              Étudiant en 2ᵉ année à{' '}
+              <strong>Epitech Marseille</strong>, spécialisation IA &amp; Data.
+              Je conçois des modèles de machine learning et des outils IA utilisés
+              par de vrais utilisateurs. Recherche un stage d'avril à juillet 2027,
+              puis une alternance.
+            </p>
+            <div className="stat-chips">
+              {STAT_CHIPS.map(chip => (
+                <div key={chip.l} className="chip">
+                  <div className="cv">{chip.v}</div>
+                  <div className="cl">{chip.l}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="welcome-player">
+            <HoloCard data={idriss_pro} sizeClass="pc-md" />
           </div>
         </div>
 

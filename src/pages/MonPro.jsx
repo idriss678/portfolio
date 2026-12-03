@@ -89,9 +89,9 @@ export default function MonPro({ onShowToast }) {
                   <div
                     className="biv"
                     style={{
-                      ...(b.small && { fontSize: '11px' }),
+                      ...(b.small && { fontSize: '15px' }),
                       ...(b.green && { color: 'var(--green)' }),
-                      ...(b.gold  && { color: 'var(--gold-l)' }),
+                      ...(b.gold  && { color: 'var(--accent-d)' }),
                     }}
                   >
                     {b.v}

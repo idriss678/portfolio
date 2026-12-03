@@ -95,7 +95,7 @@ export default function Sbc({ onComplete, onShowToast }) {
                       title={project ? 'Cliquer pour retirer' : ''}
                     >
                       {project ? (
-                        <PlayerCard data={project} sizeClass="pc-xs" noHover />
+                        <PlayerCard data={project} sizeClass="pc-sm" noHover />
                       ) : (
                         <>
                           <div className="sbc-slot-plus">+</div>

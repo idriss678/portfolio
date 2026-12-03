@@ -109,7 +109,7 @@ export const TICKER = [
   'France ou Montréal / Québec',
   'Admissible au permis Stage coop international (Canada)',
   "Puis une alternance d'un an",
-  'LunarLander : score moyen de −182 à plus de 200',
+  'Start Trek : score moyen de −182 à plus de 200',
   'Save Your Friends protège 5 à 6 serveurs Discord',
   'F1-score de 88 % sur la classification CVRIE',
   'Anglais B2 (TOEIC)',

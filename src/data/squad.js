@@ -24,11 +24,18 @@ export const STAT_WEIGHTS = {
   finition:   1,
 };
 
+// Like a position-based overall in football games, the two weakest
+// axes are treated as off-position and ignored: a solo Java project
+// is not penalised for its IA or Collectif score.
+const OFF_POSITION_AXES = 2;
+
 export function computeRating(stats) {
-  const totalWeight = Object.values(STAT_WEIGHTS).reduce((a, b) => a + b, 0);
-  const sum = Object.entries(STAT_WEIGHTS)
-    .reduce((acc, [key, w]) => acc + (stats[key] ?? 0) * w, 0);
-  return Math.round(sum / totalWeight);
+  const kept = Object.entries(STAT_WEIGHTS)
+    .map(([key, w]) => ({ v: stats[key] ?? 0, w }))
+    .sort((a, b) => a.v - b.v)
+    .slice(OFF_POSITION_AXES);
+  const totalWeight = kept.reduce((acc, x) => acc + x.w, 0);
+  return Math.round(kept.reduce((acc, x) => acc + x.v * x.w, 0) / totalWeight);
 }
 
 // ── Titulaires — formation 4-3-3 ───────────────────────────────
@@ -113,7 +120,7 @@ const TITULAIRES_RAW = [
     role: 'Exercices individuels quotidiens, soutenance orale finale',
     result: 'Validé par soutenance orale',
     status: 'termine',
-    stats6: { complexite: 60, impact: 40, technique: 65, collectif: 10, ia: 5, finition: 50 },
+    stats6: { complexite: 68, impact: 55, technique: 75, collectif: 10, ia: 5, finition: 65 },
     links: { repo: null, demo: null },
     note: 'Repo Epitech privé (10 dépôts, un par jour) — pas de lien unique pertinent.',
   },
@@ -142,7 +149,7 @@ const TITULAIRES_RAW = [
     role: 'Développement complet pendant un stage',
     result: 'Livré au client, démo en ligne',
     status: 'termine',
-    stats6: { complexite: 45, impact: 55, technique: 50, collectif: 40, ia: 5, finition: 65 },
+    stats6: { complexite: 60, impact: 75, technique: 70, collectif: 40, ia: 5, finition: 80 },
     links: { repo: 'https://github.com/idriss678/logiraz-preview', demo: 'https://idriss678.github.io/logiraz-preview/' },
     note: null,
   },
@@ -196,7 +203,7 @@ const TITULAIRES_RAW = [
     role: 'Représentation de la promo, accompagnement des plus jeunes',
     result: 'TODO (actions concrètes à citer si tu veux)',
     status: 'en-cours',
-    stats6: { complexite: 30, impact: 65, technique: 10, collectif: 90, ia: 5, finition: 50 },
+    stats6: { complexite: 55, impact: 75, technique: 10, collectif: 90, ia: 5, finition: 70 },
     links: { repo: null, demo: null },
     note: null,
   },
@@ -209,7 +216,7 @@ const BANC_RAW = [
     desc: "Application web sociale pour digitaliser son dressing. Suggestions automatiques d'outfits, gamification sociale.",
     tags: ['UX/UI', 'Figma', 'Product Design'],
     role: 'TODO', result: 'TODO', status: 'termine',
-    stats6: { complexite: 55, impact: 50, technique: 55, collectif: 30, ia: 5, finition: 65 },
+    stats6: { complexite: 62, impact: 62, technique: 65, collectif: 30, ia: 5, finition: 75 },
     links: { repo: null, demo: null }, note: "Projet design, pas de code — lien Figma à ajouter si public.",
   },
   {
@@ -221,7 +228,7 @@ const BANC_RAW = [
     links: { repo: null, demo: null }, note: 'Repo Epitech privé.',
   },
   {
-    id: 'starttrek', name: 'Start Trek — Lunar Lander', cardClass: 'gold', icon: 'star', type: 'Reinforcement Learning',
+    id: 'starttrek', name: 'Start Trek', cardClass: 'gold', icon: 'star', type: 'Reinforcement Learning',
     desc: "Comparer DQN et PPO pour faire atterrir un module lunaire sur simulateur. Agent DQN avec tampon de rejeu (replay buffer), puis une version améliorée : retours multi-pas, normalisation, évaluation sur des seeds jamais vues.",
     tags: ['Python', 'PyTorch', 'Gymnasium', 'DQN', 'PPO'],
     role: "Binôme : implémentation de l'agent DQN",
@@ -243,7 +250,7 @@ const BANC_RAW = [
     desc: "Jeu 2D d'infiltration et de réflexion en Java/JavaFX. Architecture orientée objet, 3 niveaux de difficulté, 7 salles à énigmes et plusieurs fins possibles.",
     tags: ['Java', 'JavaFX', 'POO', 'Design Patterns'],
     role: 'Projet en binôme', result: 'TODO', status: 'termine',
-    stats6: { complexite: 62, impact: 35, technique: 65, collectif: 55, ia: 5, finition: 60 },
+    stats6: { complexite: 68, impact: 50, technique: 72, collectif: 55, ia: 5, finition: 70 },
     links: { repo: null, demo: null }, note: 'Repo Epitech privé.',
   },
 ];

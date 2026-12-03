@@ -45,16 +45,6 @@
   box-shadow: 0 4px 12px rgba(30,50,80,.3);
   opacity: .7;
 }
-.player-card.empty-slot {
-  background: rgba(255,255,255,.04);
-  border: 2px dashed rgba(255,255,255,.12);
-  cursor: default;
-}
-.player-card.empty-slot:hover { transform: none; filter: none; }
-.player-card.selected-sbc {
-  box-shadow: 0 0 0 3px var(--gold-l), 0 8px 24px rgba(240,192,80,.4);
-  transform: translateY(-4px) scale(1.05);
-}
 
 /* ── Structure interne ── */
 .card-inner        { position: absolute; inset: 4px; display: flex; flex-direction: column; }
@@ -71,7 +61,7 @@
 .c-stat .sl        { font-family: "Barlow Condensed", sans-serif; font-weight: 700; color: rgba(0,0,0,.6); text-transform: uppercase; }
 
 /* ── Taille XS ── */
-.pc-xs             { width: 66px; height: 92px; }
+.pc-xs             { width: 66px; height: 92px; border-radius: 5px; }
 .pc-xs .card-top-row { height: 18px; }
 .pc-xs .c-rating   { font-size: 14px; }
 .pc-xs .c-pos      { font-size: 6.5px; }
@@ -84,7 +74,7 @@
 .pc-xs .c-stat     { padding: 1px 0; }
 
 /* ── Taille SM ── */
-.pc-sm             { width: 80px; height: 112px; }
+.pc-sm             { width: 80px; height: 112px; border-radius: 6px; }
 .pc-sm .card-top-row { height: 22px; }
 .pc-sm .c-rating   { font-size: 17px; }
 .pc-sm .c-pos      { font-size: 8px; }
@@ -97,7 +87,7 @@
 .pc-sm .c-stat     { padding: 1px 0; }
 
 /* ── Taille MD ── */
-.pc-md             { width: 190px; height: 265px; }
+.pc-md             { width: 190px; height: 265px; border-radius: 12px; }
 .pc-md .card-top-row { height: 50px; }
 .pc-md .c-rating   { font-size: 40px; }
 .pc-md .c-pos      { font-size: 17px; }
@@ -110,7 +100,7 @@
 .pc-md .c-stat     { padding: 2px 0; }
 
 /* ── Taille LG ── */
-.pc-lg             { width: 230px; height: 320px; }
+.pc-lg             { width: 230px; height: 320px; border-radius: 14px; }
 .pc-lg .card-top-row { height: 60px; }
 .pc-lg .c-rating   { font-size: 50px; }
 .pc-lg .c-pos      { font-size: 21px; }

@@ -138,14 +138,9 @@
 .pitch-box-bot { position: absolute; bottom: 0; left: 25%; right: 25%; height: 16%; border: 1px solid rgba(255,255,255,.15); border-bottom: none; pointer-events: none; }
 
 .collectif-links { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.collectif-line   { stroke-width: 1.4; opacity: .5; vector-effect: non-scaling-stroke; }
-.collectif-line.moyenne { stroke: var(--gold-l); opacity: .35; }
-.collectif-line.forte {
-  stroke: var(--green);
-  stroke-dasharray: 6 4;
-  animation: collectifFlow 1.2s linear infinite;
-}
-@keyframes collectifFlow { to { stroke-dashoffset: -10; } }
+.collectif-line   { stroke-width: 1.4; opacity: .4; vector-effect: non-scaling-stroke; }
+.collectif-line.moyenne { stroke: var(--gold-l); opacity: .3; }
+.collectif-line.forte   { stroke: var(--green); opacity: .55; }
 
 .pitch-slot    { position: absolute; transform: translate(-50%,-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .slot-label    { font-family: "Barlow Condensed", sans-serif; font-size: 9px; font-weight: 700; color: rgba(255,255,255,.5); text-transform: uppercase; letter-spacing: .8px; }
@@ -285,7 +280,6 @@
    ════════════════════════════════ */
 .evo-grid                 { display: grid; grid-template-columns: repeat(auto-fill,minmax(200px,1fr)); gap: 14px; }
 .evo-card                 { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; position: relative; overflow: hidden; }
-.evo-card::before         { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--gold-d), var(--gold-l)); opacity: .4; }
 .evo-locked               { position: absolute; top: 8px; right: 8px; font-size: 16px; opacity: .5; }
 .evo-name                 { font-family: "Barlow Condensed", sans-serif; font-size: 16px; font-weight: 900; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 4px; }
 .evo-type                 { font-size: 10px; color: var(--dim); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }

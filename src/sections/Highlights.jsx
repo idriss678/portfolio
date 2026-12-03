@@ -16,13 +16,13 @@ const HIGHLIGHTS = [
     id: 'starttrek',
     figure: '−182 → 200',
     text: "score moyen de mon agent DQN sur 100 atterrissages lunaires.",
-    project: 'LunarLander',
+    project: 'Start Trek',
   },
   {
     id: 'starttrek',
     figure: '300 k',
     text: 'pas pour atteindre le seuil en DQN, contre 2 millions en PPO.',
-    project: 'LunarLander',
+    project: 'Start Trek',
   },
   {
     id: 'syf',

@@ -289,6 +289,16 @@ img { display: block; max-width: 100%; }
 }
 .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--kit); background: #fff; }
 .contact-form .btn { margin-top: 4px; }
+.offer { display: grid; gap: 10px; padding: 16px; border-radius: 18px; background: var(--kit-soft); }
+.offer-title { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font: 800 20px/1 var(--display); text-transform: uppercase; color: var(--kit-deep); }
+.offer-title span { font: 600 14px/1.4 var(--body); text-transform: none; color: var(--ink); }
+.offer-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 0; border: 0; }
+.offer-group legend { float: left; width: 64px; font-size: 13px; font-weight: 700; color: var(--mute); }
+.contact-form .offer-opt { display: block; position: relative; }
+.offer-opt input { position: absolute; opacity: 0; pointer-events: none; }
+.offer-opt span { display: block; padding: 7px 12px; border-radius: 999px; background: #fff; font-size: 14px; font-weight: 600; cursor: pointer; transition: background .15s, color .15s; }
+.offer-opt input:checked + span { background: var(--kit); color: #fff; }
+.offer-opt input:focus-visible + span { box-shadow: 0 0 0 3px var(--flare); }
 .footer {
   display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
   max-width: var(--wrap); margin: 100px auto 0; padding-top: 24px;
@@ -422,6 +432,7 @@ img { display: block; max-width: 100%; }
   .sheet-facts { grid-template-columns: minmax(0, 1fr); }
   .sheet-stat { grid-template-columns: 96px minmax(0, 1fr) 36px; }
   .contact-form { padding: 24px 20px; }
+  .offer-group legend { width: 100%; margin-bottom: 2px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

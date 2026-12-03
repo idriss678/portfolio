@@ -25,7 +25,7 @@ const FAQ = [
   },
   {
     q: 'Ton meilleur résultat en IA ?',
-    a: "LunarLander, en binôme : j'ai implémenté l'agent DQN avec replay buffer. Score moyen passé de −182 à plus de 200 sur 100 atterrissages, seuil atteint en environ 300 000 pas contre 2 millions pour le PPO.",
+    a: "Start Trek, en binôme : j'ai implémenté l'agent DQN avec replay buffer. Score moyen passé de −182 à plus de 200 sur 100 atterrissages, seuil atteint en environ 300 000 pas contre 2 millions pour le PPO.",
     keywords: ['lunar', 'lander', 'renforcement', 'dqn', 'ppo', 'meilleur', 'fier', 'résultat', 'resultat'],
   },
   {

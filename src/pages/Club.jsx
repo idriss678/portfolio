@@ -10,15 +10,15 @@ const TIMELINE = [
     desc:  "Baccalauréat général, bases scientifiques et découverte de l'informatique.",
   },
   {
-    date:  'Été 2025',
-    title: 'Stage — Site LOGIRAZ',
-    desc:  "Développement du site vitrine d'une entreprise de transport et logistique (Auvergne-Rhône-Alpes) : présentation des services, de la flotte et des entrepôts.",
-    link:  'https://idriss678.github.io/logiraz-preview/',
-  },
-  {
     date:  'Sept 2025',
     title: 'La Piscine Epitech',
     desc:  "Marathon d'apprentissage 10–15h/jour. Maîtrise de la POO, fichiers complexes, logique algorithmique.",
+  },
+  {
+    date:  'Juillet – Août 2026',
+    title: 'Stage — Site LOGIRAZ',
+    desc:  "Stagiaire Développeur Web : conception et développement du site de l'entreprise, de la maquette à la livraison (transport et logistique, Auvergne-Rhône-Alpes).",
+    link:  'https://idriss678.github.io/logiraz-preview/',
   },
   {
     date:  '2025 →',

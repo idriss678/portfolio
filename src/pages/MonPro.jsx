@@ -3,6 +3,7 @@
 // ─────────────────────────────────────────────────────────────
 import { useState, useEffect } from 'react'
 import HoloCard from '../components/HoloCard.jsx'
+import PressRoom from '../components/PressRoom.jsx'
 import { idriss_pro, CV_PDF } from '../data/projectsData.js'
 
 const BIO_ITEMS = [
@@ -125,6 +126,12 @@ export default function MonPro({ onShowToast }) {
                 <div key={tool} className="tool-chip">{tool}</div>
               ))}
             </div>
+          </div>
+
+          {/* Conférence de presse */}
+          <div className="info-block">
+            <h3>🎙️ Conférence de presse</h3>
+            <PressRoom />
           </div>
 
         </div>

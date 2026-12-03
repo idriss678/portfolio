@@ -15,27 +15,42 @@ const STATUS = {
 // A field still marked TODO in squad.js is not shown to visitors.
 const known = (v) => v && !String(v).startsWith('TODO');
 
-export default function Modal({ player, onClose }) {
+/**
+ * @param {object|null} player
+ * @param {function}    onClose
+ * @param {{prev:object,next:object}} neighbours — sheets reachable with ← / →
+ * @param {function}    onGo     — opens another sheet by id
+ */
+export default function Modal({ player, onClose, neighbours, onGo }) {
   const closeRef = useRef(null);
 
   useEffect(() => {
     if (!player) return;
-    const onKey = (e) => e.key === 'Escape' && onClose();
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+      if (e.key === 'ArrowLeft') onGo(neighbours.prev.id);
+      if (e.key === 'ArrowRight') onGo(neighbours.next.id);
+    };
     document.addEventListener('keydown', onKey);
     document.body.style.overflow = 'hidden';
-    closeRef.current?.focus();
     return () => {
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = '';
     };
-  }, [player, onClose]);
+  }, [player, onClose, neighbours, onGo]);
+
+  // The sheet remounts on each browse step (key={id}); keep keyboard focus inside it
+  const openId = player?.id;
+  useEffect(() => {
+    if (openId) closeRef.current?.focus({ preventScroll: true });
+  }, [openId]);
 
   if (!player) return null;
   const p = player;
 
   return (
     <div className="sheet-backdrop" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div className="sheet" key={p.id} role="dialog" aria-modal="true" aria-labelledby="sheet-title">
         <button ref={closeRef} className="sheet-close" onClick={onClose} aria-label="Fermer la fiche">
           ✕
         </button>
@@ -85,6 +100,15 @@ export default function Modal({ player, onClose }) {
               <p className="sheet-note">Code hébergé sur le GitHub privé d'Epitech : pas de lien public.</p>
             )}
           </div>
+
+          <nav className="sheet-nav" aria-label="Autres fiches">
+            <button type="button" onClick={() => onGo(neighbours.prev.id)}>
+              <kbd aria-hidden="true">←</kbd> {neighbours.prev.name}
+            </button>
+            <button type="button" onClick={() => onGo(neighbours.next.id)}>
+              {neighbours.next.name} <kbd aria-hidden="true">→</kbd>
+            </button>
+          </nav>
         </div>
       </div>
     </div>

@@ -33,6 +33,15 @@ export default function Contact({ onToast }) {
     }
   };
 
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      onToast('Adresse email copiée.');
+    } catch {
+      onToast(`Copie impossible. L'adresse : ${EMAIL}`);
+    }
+  };
+
   return (
     <section className="contact" id="contact">
       <div className="contact-inner">
@@ -42,7 +51,10 @@ export default function Contact({ onToast }) {
             Libre pour un stage d'avril à juillet 2027, puis une alternance dès septembre 2027.
             Basé à Marseille et alentours.
           </p>
-          <a className="contact-mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          <div className="contact-mail-row">
+            <a className="contact-mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <button type="button" className="copy-btn" onClick={copyEmail}>Copier</button>
+          </div>
           <div className="hero-actions">
             <a className="btn btn-white" href={CV_PDF} download="CV_Idriss_Abdellaoui.pdf">Télécharger le CV</a>
             <a className="btn btn-ghost" href={GITHUB} target="_blank" rel="noreferrer">GitHub</a>

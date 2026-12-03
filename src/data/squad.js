@@ -285,3 +285,21 @@ export const STAFF = STAFF_RAW.map((p) => finalize(p));
 export const ALL_PLAYERS = Object.fromEntries(
   [...TITULAIRES, ...BANC, ...STAFF].map((p) => [p.id, p])
 );
+
+// ── Domain filters (squad section) ──────────────────────────────
+// Derived from each player's type and tags, so adding a project
+// never requires touching this list.
+export const DOMAINS = [
+  { id: 'ia', label: 'IA et ML', re: /\b(IA|NLP|ML|LLM)\b|Learning|Ollama|spaCy|Detoxify|SVM|DQN|PPO|Prompt/i },
+  { id: 'data', label: 'Data', re: /Data|pandas|SQL|Streamlit|scikit|Clustering/i },
+  { id: 'web', label: 'Web', re: /React|HTML|CSS|JavaScript|Node|Web|Front|Electron/i },
+  { id: 'secu', label: 'Sécurité', re: /Sécurité|Cyber|Pentest|OWASP|Red Teaming|Burp/i },
+];
+
+export function inDomain(player, domainId) {
+  const d = DOMAINS.find((x) => x.id === domainId);
+  return !d || d.re.test([player.type, ...player.tags].join(' '));
+}
+
+// Order used to browse sheets with the arrow keys
+export const PLAYER_ORDER = [...TITULAIRES, ...BANC, ...STAFF].map((p) => p.id);

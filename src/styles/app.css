@@ -50,22 +50,26 @@ img { display: block; max-width: 100%; }
 
 /* ── Buttons ─────────────────────────────────────────────── */
 .btn {
+  --cut: 12px;
   display: inline-flex; align-items: center; justify-content: center;
-  height: 52px; padding: 0 26px; border-radius: 999px; border: 2px solid transparent;
+  height: 52px; padding: 0 30px; border: 0;
+  clip-path: polygon(var(--cut) 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%);
   font: 700 16px/1 var(--body); text-decoration: none; cursor: pointer;
   transition: background .2s, color .2s, border-color .2s, transform .2s var(--ease);
 }
 .btn:active { transform: scale(.97); }
-.btn-small { height: 40px; padding: 0 18px; font-size: 15px; }
+/* clip-path hides outlines, so focus is drawn inside the shape */
+.btn:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--flare); }
+.btn-small { --cut: 9px; height: 40px; padding: 0 22px; font-size: 15px; }
 .btn-white { background: #fff; color: var(--kit); }
 .btn-white:hover { background: var(--kit-soft); }
-.btn-ghost { border-color: rgba(255, 255, 255, .55); color: #fff; }
-.btn-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .1); }
+.btn-ghost { background: rgba(255, 255, 255, .14); color: #fff; }
+.btn-ghost:hover { background: rgba(255, 255, 255, .24); }
 .btn-kit { background: var(--kit); color: #fff; }
 .btn-kit:hover { background: var(--kit-deep); }
 .btn-kit:disabled { opacity: .6; cursor: wait; }
-.btn-line { border-color: var(--line); color: var(--ink); }
-.btn-line:hover { border-color: var(--ink); }
+.btn-line { background: var(--mist); color: var(--ink); }
+.btn-line:hover { background: var(--kit-soft); color: var(--kit); }
 
 /* ── Header ──────────────────────────────────────────────── */
 .header {
@@ -238,13 +242,13 @@ img { display: block; max-width: 100%; }
 .bar { display: block; height: 6px; border-radius: 999px; background: var(--mist); overflow: hidden; }
 .bar > span { display: block; height: 100%; border-radius: inherit; background: var(--kit); }
 
-.attr-side { display: grid; gap: 16px; }
-.panel { padding: 24px; border-radius: 22px; background: var(--mist); }
+.attr-side { display: grid; gap: 36px; }
+.panel { padding-top: 16px; border-top: 3px solid var(--ink); }
 .panel-title { margin-bottom: 14px; font: 900 24px/1 var(--display); text-transform: uppercase; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chips li { padding: 6px 14px; border-radius: 999px; background: var(--mist); font-size: 14px; font-weight: 600; }
-.panel .chips li { background: #fff; }
-.plain-list { display: grid; gap: 8px; }
+.chips li { padding: 6px 12px; border-radius: 6px; background: var(--mist); font-size: 14px; font-weight: 600; }
+.plain-list { display: grid; }
+.plain-list li { padding: 10px 0; border-bottom: 1px solid var(--line); }
 .plain-list span { color: var(--mute); }
 
 /* ── Press room ──────────────────────────────────────────── */
@@ -258,17 +262,17 @@ img { display: block; max-width: 100%; }
 @keyframes pop { from { opacity: 0; transform: translateY(8px); } }
 .press-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; padding-top: 14px; border-top: 1px solid var(--line); }
 .press-chip {
-  padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff;
+  padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff;
   font: 600 14px var(--body); color: var(--ink); cursor: pointer; transition: border-color .2s, color .2s;
 }
 .press-chip:hover { border-color: var(--kit); color: var(--kit); }
 .press-form { display: flex; gap: 8px; }
 .press-input {
-  flex: 1; min-width: 0; height: 48px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px;
+  flex: 1; min-width: 0; height: 48px; padding: 0 18px; border: 1px solid var(--line); border-radius: 10px;
   font: 16px var(--body); color: var(--ink); background: var(--mist);
 }
 .press-input:focus { outline: none; border-color: var(--kit); background: #fff; }
-.press-send { height: 48px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--kit); color: #fff; font: 700 15px var(--body); cursor: pointer; }
+.press-send { height: 48px; padding: 0 22px; border: 0; border-radius: 10px; background: var(--kit); color: #fff; font: 700 15px var(--body); cursor: pointer; }
 .press-send:hover { background: var(--kit-deep); }
 
 /* ── Contact ─────────────────────────────────────────────── */
@@ -336,6 +340,53 @@ img { display: block; max-width: 100%; }
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+/* ── Hero bio ────────────────────────────────────────────── */
+.hero-bio {
+  display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 12px 40px;
+  margin-top: 44px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .28);
+  animation: rise .9s .28s var(--ease) both;
+}
+.hero-bio dt { font-size: 13px; opacity: .72; }
+.hero-bio dd { font: 800 24px/1.1 var(--display); text-transform: uppercase; }
+
+/* ── Squad filters ───────────────────────────────────────── */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.filter {
+  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px;
+  border: 1px solid var(--line); border-radius: 8px; background: #fff;
+  font: 600 15px var(--body); color: var(--ink); cursor: pointer; transition: border-color .2s, background .2s, color .2s;
+}
+.filter span { font: 800 15px var(--display); color: var(--mute); }
+.filter:hover { border-color: var(--kit); }
+.filter[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.filter[aria-pressed='true'] span { color: var(--flare); }
+.slot, .bench-list li { transition: opacity .3s, filter .3s; }
+.is-off { opacity: .22; filter: grayscale(1); }
+
+/* ── Press room typing dots ──────────────────────────────── */
+.press-bubble.typing { display: flex; gap: 5px; padding: 16px 18px; }
+.press-bubble.typing span { width: 7px; height: 7px; border-radius: 50%; background: var(--mute); animation: blink 1s infinite; }
+.press-bubble.typing span:nth-child(2) { animation-delay: .15s; }
+.press-bubble.typing span:nth-child(3) { animation-delay: .3s; }
+@keyframes blink { 50% { opacity: .25; } }
+
+/* ── Sheet navigation ────────────────────────────────────── */
+.sheet-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); }
+.sheet-nav button {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 0; border: 0; background: none;
+  font: 600 15px var(--body); color: var(--mute); cursor: pointer;
+}
+.sheet-nav button:hover { color: var(--kit); }
+.sheet-nav kbd { display: inline-grid; place-items: center; min-width: 26px; height: 26px; border-radius: 6px; background: var(--mist); font: 700 13px var(--body); }
+
+/* ── Copy email ──────────────────────────────────────────── */
+.contact-mail-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.copy-btn {
+  height: 34px; padding: 0 14px; border: 0; border-radius: 6px; background: rgba(255, 255, 255, .16);
+  font: 700 14px var(--body); color: #fff; cursor: pointer;
+}
+.copy-btn:hover { background: rgba(255, 255, 255, .28); }
+
 /* ── Responsive ──────────────────────────────────────────── */
 @media (max-width: 1020px) {
   .squad, .career, .attrs, .press-layout, .contact-inner { grid-template-columns: minmax(0, 1fr); }
@@ -361,6 +412,8 @@ img { display: block; max-width: 100%; }
   .slot-pos { display: none; }
   .pitch .card-sm { font-size: 6.8px; }
   .attr-list { grid-template-columns: minmax(0, 1fr); }
+  .hero-bio { grid-template-columns: repeat(2, auto); margin-top: 32px; }
+  .hero-bio dd { font-size: 20px; }
   .season-title { font-size: 28px; }
   .sheet-backdrop { padding: 0; align-items: end; }
   .sheet { grid-template-columns: minmax(0, 1fr); gap: 20px; max-height: 92svh; padding: 28px 20px; border-radius: 28px 28px 0 0; }

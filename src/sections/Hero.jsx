@@ -6,6 +6,14 @@
 import HoloCard from '../components/HoloCard.jsx';
 import { IDRISS_CARD, CV_PDF, TICKER } from '../data/profile.js';
 
+// Player bio, as on a game's player screen. Facts from the CV.
+const BIO = [
+  { k: 'Poste', v: 'IA et data' },
+  { k: 'Club', v: 'Epitech Marseille' },
+  { k: 'Disponible', v: 'Avril 2027' },
+  { k: 'Langues', v: 'FR, AR, EN (B2)' },
+];
+
 export default function Hero() {
   return (
     <section className="hero" id="top">
@@ -29,6 +37,11 @@ export default function Hero() {
             <a className="btn btn-white" href="#effectif">Voir mes projets</a>
             <a className="btn btn-ghost" href={CV_PDF} download="CV_Idriss_Abdellaoui.pdf">Télécharger le CV</a>
           </div>
+          <dl className="hero-bio">
+            {BIO.map((b) => (
+              <div key={b.k}><dt>{b.k}</dt><dd>{b.v}</dd></div>
+            ))}
+          </dl>
         </div>
 
         <div className="hero-card">

@@ -66,25 +66,27 @@ export default function PressRoom() {
     { from: 'bot', text: 'Bonjour, je suis prêt. Choisis une question ou écris la tienne.' },
   ]);
   const [input, setInput] = useState('');
+  const [typing, setTyping] = useState(false);
   const transcriptRef = useRef(null);
 
   // Scroll the transcript only, never the page (it sits mid-page now).
   useEffect(() => {
     const el = transcriptRef.current;
     if (el) el.scrollTop = el.scrollHeight;
-  }, [messages]);
+  }, [messages, typing]);
 
+  // The question shows at once, the answer after a short "typing" beat
   const ask = (question) => {
-    const answer = findAnswer(question);
-    setMessages((m) => [
-      ...m,
-      { from: 'user', text: question },
-      {
-        from: 'bot',
-        text: answer ?? "Je n'ai pas de réponse toute faite pour ça — pose-la-moi directement avec le formulaire en bas de page.",
-      },
-    ]);
+    if (typing) return;
+    const answer = findAnswer(question)
+      ?? "Je n'ai pas de réponse toute faite pour ça. Pose-la-moi directement avec le formulaire en bas de page.";
+    setMessages((m) => [...m, { from: 'user', text: question }]);
     setInput('');
+    setTyping(true);
+    setTimeout(() => {
+      setMessages((m) => [...m, { from: 'bot', text: answer }]);
+      setTyping(false);
+    }, 650);
   };
 
   const handleSubmit = (e) => {
@@ -98,6 +100,11 @@ export default function PressRoom() {
         {messages.map((m, i) => (
           <div key={i} className={`press-bubble ${m.from}`}>{m.text}</div>
         ))}
+        {typing && (
+          <div className="press-bubble bot typing" aria-label="Idriss écrit">
+            <span /><span /><span />
+          </div>
+        )}
       </div>
 
       <div className="press-chips">

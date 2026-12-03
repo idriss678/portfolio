@@ -140,7 +140,6 @@
 }
 .reveal-skip:hover { color: var(--text); border-color: rgba(255,255,255,.25); }
 .reveal-next-btn {
-  position: relative; overflow: hidden;
   font-family: "Barlow Condensed", sans-serif;
   font-size: 15px; font-weight: 800;
   letter-spacing: 2px; text-transform: uppercase;
@@ -178,7 +177,6 @@
   animation: sbuIn 1s .3s ease both;
 }
 .sbc-start-btn {
-  position: relative; overflow: hidden;
   font-family: "Barlow Condensed", sans-serif;
   font-size: 18px; font-weight: 900;
   letter-spacing: 2px; text-transform: uppercase;
@@ -189,15 +187,6 @@
   animation: sbuIn 1s .6s ease both;
 }
 .sbc-start-btn:hover { transform: scale(1.06); box-shadow: 0 6px 24px rgba(200,160,48,.4); }
-
-.reveal-next-btn::after, .sbc-start-btn::after {
-  content: "";
-  position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
-  background: linear-gradient(115deg, transparent, rgba(255,255,255,.4), transparent);
-  transform: skewX(-20deg);
-  transition: left .5s ease;
-}
-.reveal-next-btn:hover::after, .sbc-start-btn:hover::after { left: 130%; }
 
 /* ════════════════════════════════
    SBC REVEAL OVERLAY

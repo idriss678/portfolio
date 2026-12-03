@@ -10,7 +10,6 @@ const CONTACT_ITEMS = [
     value: 'idriss.abdellaoui@epitech.eu',
     link:  'mailto:idriss.abdellaoui@epitech.eu',
   },
-  { label: 'Tél',     value: '07.83.35.42.34' },
   { label: 'Lieu',    value: 'Marseille et alentour' },
   {
     label: 'GitHub',

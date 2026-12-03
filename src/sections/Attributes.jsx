@@ -29,7 +29,12 @@ export default function Attributes() {
         <div className="attr-side">
           <div className="panel">
             <h3 className="panel-title">Équipement</h3>
-            <ul className="chips">{TOOLS.map((t) => <li key={t}>{t}</li>)}</ul>
+            {TOOLS.map((g) => (
+              <div key={g.group} className="tool-group">
+                <h4>{g.group}</h4>
+                <ul className="chips">{g.items.map((t) => <li key={t}>{t}</li>)}</ul>
+              </div>
+            ))}
           </div>
           <div className="panel">
             <h3 className="panel-title">Langues</h3>

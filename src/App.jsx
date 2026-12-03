@@ -10,6 +10,7 @@ import Modal from './components/Modal.jsx';
 import Toast from './components/Toast.jsx';
 import PressRoom from './components/PressRoom.jsx';
 import Hero from './sections/Hero.jsx';
+import Highlights from './sections/Highlights.jsx';
 import Squad from './sections/Squad.jsx';
 import Career from './sections/Career.jsx';
 import Attributes from './sections/Attributes.jsx';
@@ -42,6 +43,7 @@ export default function App() {
       <Header />
       <main>
         <Hero />
+        <Highlights onOpen={setOpenId} />
         <Squad onOpen={setOpenId} />
         <Career />
         <Attributes />

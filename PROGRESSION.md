@@ -29,3 +29,15 @@ No push to GitHub until the user explicitly approves.
 - No EA/FC official assets, logos, fonts or sounds — everything original (CSS/SVG/Web Audio).
 - No invented facts; missing info marked TODO and listed at the end.
 - Existing good parts kept as-is: PlayerCard system, pitch (projects), SBC, pack opening base.
+
+## Refonte "home kit" (décembre 2026)
+- [x] Single-page rebuild: header, hero, temps forts, effectif, carrière, attributs, presse, contact
+- [x] Removed: pack intro, SBC, évolutions, boutique, trophées, coins, sounds, Ctrl+K (in git history)
+- [x] Squad domain filters, sheet browsing with ← →, hero bio strip, copy email
+- [x] CV update (Dec 2026): stage 4-6 mois dès mai 2027 (France ou Montréal/Québec), permis
+      Stage coop Canada, LinkedIn, full stack from CV, LunarLander results, student jobs
+- [x] Press room: club backdrop, journalists rush in, camera flashes; answers are a fixed
+      keyword-matched FAQ (no LLM)
+- [ ] User decisions: push branch? Save Your Friends repo private (remove button or make public)?
+      Site email (epitech.eu) differs from the CV email (gmail): which one to show?
+- Never published on the site: phone number, postal address (CV PDF still contains them)

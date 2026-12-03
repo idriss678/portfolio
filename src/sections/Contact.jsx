@@ -4,7 +4,7 @@
 //  and a short form sent through Formspree.
 // ─────────────────────────────────────────────────────────────
 import { useState } from 'react';
-import { CV_PDF, EMAIL, GITHUB } from '../data/profile.js';
+import { CV_PDF, EMAIL, GITHUB, LINKEDIN } from '../data/profile.js';
 
 const FORM_URL = 'https://formspree.io/f/xkoazzvn';
 
@@ -48,8 +48,8 @@ export default function Contact({ onToast }) {
         <div className="contact-text">
           <h2 className="contact-title">Recruter Idriss</h2>
           <p className="contact-lead">
-            Libre pour un stage d'avril à juillet 2027, puis une alternance dès septembre 2027.
-            Basé à Marseille et alentours.
+            Stage de 4 à 6 mois dès mai 2027, en France ou à Montréal / Québec, puis une alternance
+            d'un an. Admissible au permis Stage coop international (Canada).
           </p>
           <div className="contact-mail-row">
             <a className="contact-mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
@@ -57,6 +57,7 @@ export default function Contact({ onToast }) {
           </div>
           <div className="hero-actions">
             <a className="btn btn-white" href={CV_PDF} download="CV_Idriss_Abdellaoui.pdf">Télécharger le CV</a>
+            <a className="btn btn-ghost" href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn</a>
             <a className="btn btn-ghost" href={GITHUB} target="_blank" rel="noreferrer">GitHub</a>
           </div>
         </div>

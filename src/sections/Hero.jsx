@@ -10,7 +10,7 @@ import { IDRISS_CARD, CV_PDF, TICKER } from '../data/profile.js';
 const BIO = [
   { k: 'Poste', v: 'IA et data' },
   { k: 'Club', v: 'Epitech Marseille' },
-  { k: 'Disponible', v: 'Avril 2027' },
+  { k: 'Disponible', v: 'Mai 2027' },
   { k: 'Langues', v: 'FR, AR, EN (B2)' },
 ];
 

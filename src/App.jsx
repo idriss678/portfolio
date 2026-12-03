@@ -14,7 +14,14 @@ import Squad from './sections/Squad.jsx';
 import Career from './sections/Career.jsx';
 import Attributes from './sections/Attributes.jsx';
 import Contact from './sections/Contact.jsx';
-import { ALL_PLAYERS } from './data/squad.js';
+import { ALL_PLAYERS, PLAYER_ORDER } from './data/squad.js';
+
+/** Previous and next player around `id`, wrapping at both ends. */
+function neighboursOf(id) {
+  const i = PLAYER_ORDER.indexOf(id);
+  const at = (k) => ALL_PLAYERS[PLAYER_ORDER[(k + PLAYER_ORDER.length) % PLAYER_ORDER.length]];
+  return { prev: at(i - 1), next: at(i + 1) };
+}
 
 export default function App() {
   const [openId, setOpenId] = useState(null);
@@ -52,7 +59,12 @@ export default function App() {
         </section>
         <Contact onToast={showToast} />
       </main>
-      <Modal player={openId ? ALL_PLAYERS[openId] : null} onClose={closeSheet} />
+      <Modal
+        player={openId ? ALL_PLAYERS[openId] : null}
+        neighbours={openId ? neighboursOf(openId) : null}
+        onClose={closeSheet}
+        onGo={setOpenId}
+      />
       <Toast message={toast.message} visible={toast.visible} />
     </>
   );

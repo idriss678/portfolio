@@ -134,7 +134,10 @@ export default function App() {
 
   /** Ouvre la modale d'un projet ou d'un joueur de l'effectif */
   const openModal = (id) => {
-    const p = projects[id] ?? ALL_PLAYERS[id]
+    // L'effectif (squad.js) est la source à jour ; l'ancien format ne sert que pour
+    // les projets absents de l'effectif (ex. la Piscine C de la Boutique/SBC).
+    const player = ALL_PLAYERS[id]
+    const p = player ? { ...player, stats: player.cardStats } : projects[id]
     if (p) setModalProject(p)
     if (recordProjectOpened(id, Object.keys(projects).length)) celebrateUnlock('collector')
   }

@@ -29,7 +29,7 @@ const TIMELINE = [
 ]
 
 const CLUB_STATS = [
-  { color: 'var(--gold)',   label: 'Projets complétés',    value: '7',    valueColor: 'var(--gold-l)' },
+  { color: 'var(--accent)', label: 'Projets complétés',    value: '7',    valueColor: 'var(--accent-d)' },
   { color: 'var(--green)',  label: 'Commits GitHub',        value: '200+', valueColor: 'var(--green)'  },
   { color: 'var(--purple)', label: 'Heures de code / sem.', value: '40+',  valueColor: 'var(--purple)' },
   { color: 'var(--red)',    label: 'Cafés consommés',       value: '∞',    valueColor: 'var(--red)'    },
@@ -43,7 +43,7 @@ export default function Club() {
       <div className="club-layout">
 
         {/* ── Photo de groupe (pleine largeur) ── */}
-        <div className="club-card full">
+        <div className="club-card">
           <div className="fav-group-frame">
             <div className="fav-group-title">⚡ L'Équipe des Ténèbres</div>
             <div className="fav-group-sub">Groupe préféré • Epitech 2025–2026</div>
@@ -61,7 +61,7 @@ export default function Club() {
         </div>
 
         {/* ── Timeline parcours ── */}
-        <div className="club-card">
+        <div className="club-card club-career">
           <h3>Mode Carrière</h3>
           <div className="timeline">
             {TIMELINE.map((t, i) => (

@@ -187,7 +187,7 @@ const TITULAIRES_RAW = [
     name: 'Délégué & mentor',
     pos: 'GB',
     captain: true,
-    slot: { left: '50%', top: '92%' },
+    slot: { left: '50%', top: '88%' },
     cardClass: 'bronze',
     icon: 'person',
     type: 'Leadership',

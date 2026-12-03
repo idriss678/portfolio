@@ -1,5 +1,7 @@
 /* ─────────────────────────────────────────────
    global.css  —  Reset · Variables · Layout
+   Refonte : palette resserrée, un seul accent (or),
+   pas de flou/glassmorphism, pas d'effets superposés.
    ───────────────────────────────────────────── */
 
 /* ── Reset ── */
@@ -7,21 +9,18 @@
 
 /* ── Design tokens ── */
 :root {
-  --bg:     #060c18;
-  --nav:    #0a1422;
-  --card:   #0d1830;
-  --gold:   #c8a030;
-  --gold-l: #f0c050;
-  --gold-d: #9a7820;
-  --accent:   #2ad0f0; /* accent "tech/data" — nav et en-têtes uniquement, jamais les cartes */
-  --accent-d: #1590b0;
-  --green:  #00c853;
-  --red:    #e53935;
-  --purple: #b040d8;
-  --text:   #e8eeff;
-  --dim:    #6878a8;
-  --border: rgba(255,255,255,0.07);
-  --glass-border: rgba(255,255,255,.09);
+  --bg:     #0b0f1a;
+  --nav:    #10151f;
+  --card:   #151b29;
+  --gold:   #c9a227;
+  --gold-l: #e6c158;
+  --gold-d: #8f7119;
+  --green:  #2ecc71;
+  --red:    #e74c3c;
+  --purple: #9b59b6;
+  --text:   #eef1f8;
+  --dim:    #7c87a3;
+  --border: rgba(255,255,255,0.08);
 }
 
 /* ── Base ── */
@@ -29,14 +28,14 @@ html, body {
   height: 100%;
   overflow: hidden;
   font-family: "Barlow", sans-serif;
-  background: radial-gradient(ellipse at top, #0d1a30 0%, var(--bg) 55%, #030710 100%);
+  background: radial-gradient(ellipse at top, #121a2c 0%, var(--bg) 60%);
   color: var(--text);
 }
 
 /* ── Scrollbar ── */
 ::-webkit-scrollbar              { width: 4px; height: 4px; }
 ::-webkit-scrollbar-track        { background: transparent; }
-::-webkit-scrollbar-thumb        { background: rgba(200,160,48,.3); border-radius: 2px; }
+::-webkit-scrollbar-thumb        { background: rgba(201,162,39,.3); border-radius: 2px; }
 
 /* ────────────────────────────────────────────
    KEYFRAMES  (globaux — utilisés partout)
@@ -89,11 +88,8 @@ body.app-visible { overflow: hidden; }
 /* ── Sidebar (PC) ── */
 .sidebar {
   width: 68px;
-  background: linear-gradient(180deg, rgba(18,33,56,.8) 0%, rgba(10,20,34,.88) 45%, rgba(6,13,24,.92) 100%);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-right: 1px solid var(--glass-border);
-  box-shadow: 6px 0 30px rgba(0,0,0,.35);
+  background: var(--nav);
+  border-right: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -103,16 +99,16 @@ body.app-visible { overflow: hidden; }
   flex-shrink: 0;
 }
 .sb-logo           { margin-bottom: 12px; margin-top: 4px; }
-.sb-logo svg       { width: 38px; height: 38px; filter: drop-shadow(0 0 6px rgba(200,160,48,.45)); }
+.sb-logo svg       { width: 38px; height: 38px; }
 .nav-item {
   position: relative;
   width: 52px; height: 52px;
   display: flex; flex-direction: column;
   align-items: center; justify-content: center;
   gap: 3px;
-  border-radius: 10px;
+  border-radius: 8px;
   cursor: pointer;
-  transition: all .18s;
+  transition: background .18s, color .18s;
   color: var(--dim);
   font-family: "Barlow Condensed", sans-serif;
   font-size: 7.5px; font-weight: 700;
@@ -123,13 +119,13 @@ body.app-visible { overflow: hidden; }
   content: "";
   position: absolute; left: -6px; top: 8px; bottom: 8px; width: 3px;
   border-radius: 2px;
-  background: linear-gradient(180deg, var(--accent), var(--gold-l));
+  background: var(--gold-l);
   transform: scaleY(0);
-  transition: transform .25s ease;
+  transition: transform .2s ease;
 }
-.nav-item:hover  { background: rgba(255,255,255,.07); color: var(--text); }
+.nav-item:hover  { background: rgba(255,255,255,.06); color: var(--text); }
 .nav-item.active {
-  background: rgba(200,160,48,.14);
+  background: rgba(201,162,39,.14);
   color: var(--gold-l);
 }
 .nav-item.active::before { transform: scaleY(1); }
@@ -138,31 +134,23 @@ body.app-visible { overflow: hidden; }
 
 .main        { flex: 1; display: flex; flex-direction: column; overflow: hidden; min-width: 0; }
 .topbar {
-  position: relative;
   height: 52px;
-  background: linear-gradient(180deg, rgba(18,33,56,.85) 0%, rgba(10,20,34,.9) 100%);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--glass-border);
-  box-shadow: 0 2px 20px rgba(0,0,0,.3);
+  background: var(--nav);
+  border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 16px;
   flex-shrink: 0;
 }
-.topbar::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(240,192,80,.55), rgba(42,208,240,.4), transparent);
-}
-.tb-club     { font-family: "Barlow Condensed", sans-serif; font-size: 18px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; text-shadow: 0 0 18px rgba(240,192,80,.25); }
+.tb-club     { font-family: "Barlow Condensed", sans-serif; font-size: 18px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; }
 .coins-wrap  {
   display: flex; align-items: center; gap: 6px;
   font-family: "Barlow Condensed", sans-serif; font-size: 16px; font-weight: 800; color: var(--gold-l);
-  background: rgba(240,192,80,.08); border: 1px solid rgba(240,192,80,.18);
+  background: rgba(201,162,39,.08); border: 1px solid rgba(201,162,39,.18);
   border-radius: 6px; padding: 4px 10px;
 }
-.coin-icon   { width: 14px; height: 14px; background: radial-gradient(circle at 35% 35%, var(--gold-l), var(--gold-d)); border-radius: 50%; border: 1.5px solid var(--gold-l); box-shadow: 0 0 8px rgba(240,192,80,.5); }
+.coin-icon   { width: 14px; height: 14px; background: radial-gradient(circle at 35% 35%, var(--gold-l), var(--gold-d)); border-radius: 50%; border: 1.5px solid var(--gold-l); }
 .tb-user     { font-size: 11px; color: var(--dim); font-family: "Barlow Condensed", sans-serif; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
 .sound-toggle {
   display: flex; align-items: center; justify-content: center;
@@ -171,7 +159,7 @@ body.app-visible { overflow: hidden; }
   border-radius: 6px; color: var(--dim); cursor: pointer;
   transition: all .18s;
 }
-.sound-toggle:hover { color: var(--gold-l); border-color: rgba(200,160,48,.3); }
+.sound-toggle:hover { color: var(--gold-l); border-color: rgba(201,162,39,.3); }
 
 .cmdk-trigger {
   display: flex; align-items: center; gap: 6px;
@@ -180,7 +168,7 @@ body.app-visible { overflow: hidden; }
   border-radius: 6px; color: var(--dim); cursor: pointer;
   transition: all .18s;
 }
-.cmdk-trigger:hover { color: var(--gold-l); border-color: rgba(200,160,48,.3); }
+.cmdk-trigger:hover { color: var(--gold-l); border-color: rgba(201,162,39,.3); }
 .cmdk-trigger kbd {
   font-family: "Barlow Condensed", sans-serif; font-size: 9px; font-weight: 700;
   letter-spacing: .5px; color: inherit;
@@ -190,18 +178,17 @@ body.app-visible { overflow: hidden; }
 /* ── Palette de commandes (Ctrl/Cmd+K) ── */
 .cmdk-overlay {
   position: fixed; inset: 0; z-index: 4000;
-  background: rgba(4,8,16,.7);
-  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  background: rgba(4,6,12,.82);
   display: flex; align-items: flex-start; justify-content: center;
   padding-top: 14vh;
   animation: pgIn .15s ease;
 }
 .cmdk-box {
   width: 90%; max-width: 480px;
-  background: linear-gradient(165deg, rgba(255,255,255,.03), transparent 40%), var(--card);
-  border: 1px solid var(--glass-border);
+  background: var(--card);
+  border: 1px solid var(--border);
   border-radius: 10px;
-  box-shadow: 0 20px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(240,192,80,.08);
+  box-shadow: 0 20px 60px rgba(0,0,0,.5);
   overflow: hidden;
 }
 .cmdk-input {
@@ -216,7 +203,7 @@ body.app-visible { overflow: hidden; }
   padding: 9px 10px; border-radius: 6px; cursor: pointer;
   font-size: 13px; color: var(--text);
 }
-.cmdk-item.active { background: rgba(240,192,80,.1); }
+.cmdk-item.active { background: rgba(201,162,39,.12); }
 .cmdk-kind  { color: var(--gold-l); font-size: 12px; width: 14px; text-align: center; flex-shrink: 0; }
 .cmdk-label { flex: 1; }
 .cmdk-sub   { font-size: 10px; color: var(--dim); text-transform: uppercase; letter-spacing: .5px; }
@@ -226,7 +213,7 @@ body.app-visible { overflow: hidden; }
 }
 
 .content     { flex: 1; overflow: hidden; position: relative; }
-.page        { position: absolute; inset: 0; overflow: auto; padding: 16px; display: none; }
+.page        { position: absolute; inset: 0; overflow: auto; padding: 20px; display: none; }
 .page.active { display: block;  animation: pgIn .25s ease; }
 .page-flex        { display: none; gap: 0; }
 .page-flex.active { display: flex; animation: pgIn .25s ease; }
@@ -234,17 +221,14 @@ body.app-visible { overflow: hidden; }
 .ptitle {
   position: relative;
   font-family: "Barlow Condensed", sans-serif;
-  font-size: 28px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase;
-  margin-bottom: 18px; padding-left: 18px;
+  font-size: 26px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase;
+  margin-bottom: 18px; padding-left: 16px;
 }
-.ptitle span {
-  background: linear-gradient(90deg, var(--gold-l), var(--accent));
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
+.ptitle span { color: var(--gold-l); }
 .ptitle::before {
   content: "";
-  position: absolute; left: 0; top: 2px; bottom: 2px; width: 4px; border-radius: 2px;
-  background: linear-gradient(180deg, var(--gold-l), var(--accent));
+  position: absolute; left: 0; top: 2px; bottom: 2px; width: 3px; border-radius: 2px;
+  background: var(--gold-l);
 }
 
 /* ── Accessibilité : focus clavier visible partout ── */
@@ -272,7 +256,7 @@ body.konami-active #app { animation: konamiPulse 2.5s ease; }
 }
 @media (max-width: 768px) {
   #app {
-    flex-direction: column-reverse !important; 
+    flex-direction: column-reverse !important;
   }
   .sidebar {
     width: 100% !important;

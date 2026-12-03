@@ -41,3 +41,8 @@ No push to GitHub until the user explicitly approves.
 - [ ] User decisions: push branch? Save Your Friends repo private (remove button or make public)?
       Site email (epitech.eu) differs from the CV email (gmail): which one to show?
 - Never published on the site: phone number, postal address (CV PDF still contains them)
+
+### Notes et offre de transfert (3 décembre 2026)
+- Note d'une carte = moyenne pondérée des 4 meilleurs axes (2 axes hors-poste ignorés). Stats relevées pour Piscine Java, LOGIRAZ, Délégué, DRIPDAY, Escape Epitech. Note minimale : 65 (avant : 41).
+- "Start Trek — Lunar Lander" renommé "Start Trek" partout.
+- Contact : bloc "Offre de transfert" (contrat, lieu, durée) envoyé avec le message Formspree.

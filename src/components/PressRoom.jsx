@@ -45,7 +45,7 @@ const FAQ = [
   },
   {
     q: 'Comment te contacter ?',
-    a: 'Le plus simple : le formulaire sur la page Contact, ou directement par email à idriss.abdellaoui@epitech.eu.',
+    a: 'Le plus simple : le formulaire en bas de cette page, ou directement par email à idriss.abdellaoui@epitech.eu.',
     keywords: ['contact', 'joindre', 'email', 'mail'],
   },
 ];
@@ -63,13 +63,15 @@ function findAnswer(query) {
 
 export default function PressRoom() {
   const [messages, setMessages] = useState([
-    { from: 'bot', text: 'Conférence de presse ouverte. Clique une question, ou écris la tienne.' },
+    { from: 'bot', text: 'Bonjour, je suis prêt. Choisis une question ou écris la tienne.' },
   ]);
   const [input, setInput] = useState('');
-  const endRef = useRef(null);
+  const transcriptRef = useRef(null);
 
+  // Scroll the transcript only, never the page (it sits mid-page now).
   useEffect(() => {
-    endRef.current?.scrollIntoView({ block: 'nearest' });
+    const el = transcriptRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
   }, [messages]);
 
   const ask = (question) => {
@@ -79,7 +81,7 @@ export default function PressRoom() {
       { from: 'user', text: question },
       {
         from: 'bot',
-        text: answer ?? "Je n'ai pas de réponse toute faite pour ça — pose-la moi directement via le formulaire de contact.",
+        text: answer ?? "Je n'ai pas de réponse toute faite pour ça — pose-la-moi directement avec le formulaire en bas de page.",
       },
     ]);
     setInput('');
@@ -92,11 +94,10 @@ export default function PressRoom() {
 
   return (
     <div className="press-room">
-      <div className="press-transcript">
+      <div className="press-transcript" ref={transcriptRef} aria-live="polite">
         {messages.map((m, i) => (
           <div key={i} className={`press-bubble ${m.from}`}>{m.text}</div>
         ))}
-        <div ref={endRef} />
       </div>
 
       <div className="press-chips">
@@ -110,11 +111,12 @@ export default function PressRoom() {
       <form className="press-form" onSubmit={handleSubmit}>
         <input
           className="press-input"
+          aria-label="Ta question"
           placeholder="Pose ta propre question…"
           value={input}
           onChange={(e) => setInput(e.target.value)}
         />
-        <button type="submit" className="press-send" aria-label="Envoyer">→</button>
+        <button type="submit" className="press-send" aria-label="Poser la question">Poser</button>
       </form>
     </div>
   );

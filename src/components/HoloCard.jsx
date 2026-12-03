@@ -1,60 +1,42 @@
 // ─────────────────────────────────────────────────────────────
 //  src/components/HoloCard.jsx
-//  Enveloppe PlayerCard avec un reflet holographique qui suit
-//  la souris (inclinaison 3D légère + dégradé), désactivé si
-//  l'utilisateur préfère moins d'animations.
+//  Wraps a PlayerCard with a 3D tilt and a light sheen that
+//  follow the pointer. Disabled when reduced motion is requested.
 // ─────────────────────────────────────────────────────────────
 import { useRef } from 'react';
-import PlayerCard from './PlayerCard';
-import '../styles/HoloCard.css';
+import PlayerCard from './PlayerCard.jsx';
 
-function prefersReducedMotion() {
-  return (
-    typeof window !== 'undefined' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
-}
+const reduced = () =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/**
- * @param {object} data      — données du projet / idriss_pro
- * @param {string} sizeClass — taille de carte (ex: 'pc-lg')
- */
-export default function HoloCard({ data, sizeClass }) {
-  const wrapRef = useRef(null);
+export default function HoloCard({ data, size }) {
+  const ref = useRef(null);
 
-  const handleMove = (e) => {
-    if (prefersReducedMotion()) return;
-    const el = wrapRef.current;
-    if (!el) return;
-
-    const rect = el.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width;  // 0 → 1
-    const py = (e.clientY - rect.top) / rect.height;  // 0 → 1
-
-    el.style.setProperty('--holo-x', `${px * 100}%`);
-    el.style.setProperty('--holo-y', `${py * 100}%`);
-    el.style.setProperty('--holo-rx', `${(0.5 - py) * 16}deg`);
-    el.style.setProperty('--holo-ry', `${(px - 0.5) * 16}deg`);
-    el.style.setProperty('--holo-opacity', '1');
+  const move = (e) => {
+    const el = ref.current;
+    if (!el || reduced()) return;
+    const r = el.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width;
+    const py = (e.clientY - r.top) / r.height;
+    el.style.setProperty('--hx', `${px * 100}%`);
+    el.style.setProperty('--hy', `${py * 100}%`);
+    el.style.setProperty('--rx', `${(0.5 - py) * 18}deg`);
+    el.style.setProperty('--ry', `${(px - 0.5) * 18}deg`);
+    el.style.setProperty('--ho', '1');
   };
 
-  const handleLeave = () => {
-    const el = wrapRef.current;
+  const leave = () => {
+    const el = ref.current;
     if (!el) return;
-    el.style.setProperty('--holo-rx', '0deg');
-    el.style.setProperty('--holo-ry', '0deg');
-    el.style.setProperty('--holo-opacity', '0');
+    el.style.setProperty('--rx', '0deg');
+    el.style.setProperty('--ry', '0deg');
+    el.style.setProperty('--ho', '0');
   };
 
   return (
-    <div
-      className="holo-card"
-      ref={wrapRef}
-      onMouseMove={handleMove}
-      onMouseLeave={handleLeave}
-    >
-      <PlayerCard data={data} sizeClass={sizeClass} noHover />
-      <div className="holo-sheen" />
+    <div className="holo" ref={ref} onPointerMove={move} onPointerLeave={leave}>
+      <PlayerCard data={data} size={size} />
+      <span className="holo-sheen" aria-hidden="true" />
     </div>
   );
 }
